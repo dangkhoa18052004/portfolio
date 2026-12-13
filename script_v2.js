@@ -1,1923 +1,1192 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVE & I18N SCRIPT v2 - ĐẶNG VĂN KHOA
+   PORTFOLIO SCRIPT — ĐẶNG VĂN KHOA
+   i18n (VI/EN), theme, mobile menu, dialogs (CV + project details),
+   copy-to-clipboard and the contact form. No decorative effects.
    ========================================================================== */
 
 // --- Translation Dictionary (VI & EN) ---
 const translations = {
-  vi: {
-    // Header & Nav
-    nav_about: "Về Tôi",
-    nav_skills: "Kỹ Năng",
-    nav_projects: "Dự Án",
-    nav_experience: "Kinh Nghiệm",
-    nav_education: "Học Vấn",
-    nav_contact: "Liên Hệ",
-    btn_download_cv: "Tải CV",
-
-    // Hero Section
-    hero_badge: "Sẵn sàng nhận vị trí Thực Tập Sinh",
-    hero_greeting: "Xin chào, tôi là",
-    hero_title: "Đặng Văn Khoa",
-    hero_role: "Thực Tập Sinh Phát Triển Phần Mềm",
-    hero_subtitle: "Lập trình viên Full-Stack & Backend đầy nhiệt huyết, chuyên môn về Python Flask, ReactJS, PostgreSQL, RESTful API và thuật toán AI gợi ý.",
-    hero_cta_projects: "Khám Phá Dự Án",
-    hero_cta_contact: "Liên Hệ Ngay",
-
-    // About Section
-    about_tag: "TỔNG QUAN",
-    about_title: "Giới Thiệu Bản Thân",
-    about_text_1: "Tôi là sinh viên năm 4 ngành Kỹ thuật Phần mềm tại Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh (2022 - 04/2027, dự kiến tốt nghiệp), có kinh nghiệm thực tế trong việc thiết kế và phát triển ứng dụng Full-stack, các dịch vụ Backend chuẩn RESTful API và các hệ thống hỗ trợ quyết định thông minh bằng Python Flask & PostgreSQL.",
-    about_text_2: "Mong muốn ứng dụng kiến thức chuyên môn về thiết kế CSDL, xác thực JWT, lập trình ứng dụng di động Flutter và xây dựng giao diện responsive để đóng góp giá trị cho các dự án phần mềm thực tế.",
-    stat_projects: "Dự Án Hoàn Thành",
-    stat_experience: "Tháng Thực Tập",
-    stat_tech: "Công Nghệ Sử Dụng",
-    stat_passion: "Đam Mê Học Hỏi",
-
-    // Skills Section
-    skills_tag: "CHUYÊN MÔN",
-    skills_title: "Kỹ Năng & Công Nghệ",
-    skills_desc: "Tập hợp các công nghệ và công cụ lập trình tôi sử dụng thành thạo trong phát triển phần mềm.",
-    cat_languages: "Ngôn Ngữ Lập Trình",
-    cat_backend: "Backend & API",
-    cat_database: "Cơ Sở Dữ Liệu",
-    cat_frontend: "Frontend & UI",
-    cat_tools: "Công Cụ & Môi Trường",
-    cat_softskills: "Kỹ Năng Mềm",
-
-    // Soft Skills Tags
-    skill_problem_solving: "Giải quyết vấn đề",
-    skill_teamwork: "Làm việc nhóm",
-    skill_self_learning: "Tự học & Nghiên cứu",
-    skill_communication: "Giao tiếp hiệu quả",
-    skill_time_management: "Quản lý thời gian",
-
-    // Projects Section
-    projects_tag: "SẢN PHẨM",
-    projects_title: "Dự Án Nổi Bật",
-    projects_desc: "Các hệ thống tiêu biểu tôi đã phát triển bao gồm Web AI Gợi ý, Hệ thống Quản lý SPA và App Đặt lịch Khám bệnh.",
-    filter_all: "Tất Cả",
-    filter_fullstack: "Full-Stack",
-    filter_backend: "Backend & Mobile",
-    filter_ai: "AI & Data",
-    btn_demo: "Live Demo",
-    btn_github: "Mã Nguồn",
-    btn_details: "Chi Tiết",
-
-    // Project Details
-    p1_title: "AI Laptop Recommendation System",
-    p1_role: "Full-stack Developer | 2025",
-    p1_desc: "Hệ thống tư vấn và gợi ý laptop thông minh ứng dụng phương pháp Phân tích Thứ bậc Analytic Hierarchy Process (AHP) giúp cá nhân hóa kết quả theo nhu cầu người dùng.",
-
-    p2_title: "SPA Management System",
-    p2_role: "Full-stack Developer | 2026",
-    p2_desc: "Hệ thống quản lý SPA toàn diện hỗ trợ đặt lịch hẹn trực tuyến, quản lý thông tin khách hàng, dịch vụ, hóa đơn và nhắn tin tư vấn thời gian thực.",
-
-    p3_title: "Medical Appointment Booking System (DLKB)",
-    p3_role: "Backend & Mobile Developer | 2026",
-    p3_desc: "Ứng dụng di động Flutter & RESTful API Flask hỗ trợ bệnh nhân tìm kiếm bác sĩ, đặt lịch khám trực tuyến, quản lý ca khám và thanh toán tiện lợi.",
-
-    // Experience & Education
-    exp_tag: "HÀNH TRÌNH",
-    exp_title: "Kinh Nghiệm & Học Vấn",
-    timeline_work: "Kinh Nghiệm Làm Việc",
-    timeline_edu: "Học Vấn & Bằng Cấp",
-    work_role_1: "Thực Tập Sinh Phần Mềm",
-    work_company_1: "Automation Land (04/2026 - 06/2026)",
-    work_bullet_1: "Thực hiện kiểm thử chức năng, giao diện, hồi quy và API cơ bản theo yêu cầu dự án.",
-    work_bullet_2: "Thiết kế test case, ghi nhận lỗi (bugs), xác minh bản sửa lỗi và phối hợp chặt chẽ với đội ngũ phát triển.",
-
-    edu_degree: "Sinh viên năm 4 - Ngành Kỹ thuật Phần mềm",
-    edu_school: "Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh",
-    edu_years: "2022 - 04/2027 (Dự kiến tốt nghiệp)",
-    edu_desc: "Đào tạo bài bản về tư duy thuật toán, thiết kế hệ thống phần mềm, cơ sở dữ liệu và quy trình phát triển Agile/Scrum.",
-
-    // Contact Section
-    contact_tag: "KẾT NỐI",
-    contact_title: "Liên Hệ Với Tôi",
-    contact_desc: "Tôi luôn sẵn sàng trao đổi về cơ hội thực tập, công việc hoặc hợp tác phát triển dự án.",
-    contact_phone: "Số Điện Thoại",
-    contact_email: "Địa Chỉ Email",
-    contact_location: "Vị Trí Rất Thuận Tiện",
-    contact_github: "Trang GitHub",
-    btn_copy: "Sao chép",
-    copied_toast: "Đã sao chép vào bộ nhớ tạm!",
-
-    form_name: "Họ và Tên",
-    form_email: "Email của bạn",
-    form_subject: "Tiêu đề",
-    form_message: "Nội dung tin nhắn",
-    btn_send: "Gửi Tin Nhắn",
-    form_success: "Cảm ơn bạn! Tin nhắn của bạn đã được gửi thành công.",
-    contact_presets_title: "Mẫu tin nhắn nhanh cho Nhà Tuyển Dụng:",
-    preset_interview: "Mời Phỏng Vấn",
-    preset_job: "Cơ Hội Việc Làm",
-    preset_transcript: "Yêu Cầu Hồ Sơ",
-
-    // Certifications Section
-    cert_tag: "CHỨNG NHẬN",
-    cert_title: "Bằng Cấp & Chứng Chỉ",
-    cert_desc: "Các chứng nhận chuyên môn, quá trình thực tập và thành tích học tập đạt được.",
-    cert1_name: "Chứng Nhận Thực Tập Sinh Phần Mềm",
-    cert1_desc: "Hoàn thành xuất sắc kỳ thực tập phát triển & kiểm thử phần mềm, thiết kế test case, kiểm thử API và xác minh sửa lỗi tại Automation Land.",
-    cert2_name: "Cử Nhân Kỹ Thuật Phần Mềm",
-    cert2_desc: "Chuyên ngành Kỹ thuật Phần mềm tại ĐH Tài nguyên và Môi trường TP.HCM, làm chủ kiến trúc Full-stack, thiết kế CSDL, thuật toán và quy trình phần mềm.",
-    cert3_name: "Python Flask Microservices & JWT",
-    cert3_desc: "Thành thạo xây dựng RESTful API chuẩn hóa, xác thực phân quyền JWT, mã hóa Bcrypt và kiến trúc Blueprint Flask.",
-    cert4_name: "PostgreSQL & Relational Database Design",
-    cert4_desc: "Thiết kế lược đồ quan hệ, tối ưu câu lệnh SQL, quản lý giao dịch ACID và tích hợp ORM SQLAlchemy.",
-
-    // GitHub & Stats
-    github_status: "🟢 Sẵn sàng nhận vị trí Thực Tập Sinh",
-    stat_commits: "GitHub Commits",
-    stat_loc: "Dòng Code Viết",
-    stat_repos: "Repositories",
-    stat_clean_code: "Clean Code & Git Flow",
-    lang_dist: "Phân bổ ngôn ngữ lập trình chính",
-
-    // Footer
-    footer_text: "© 2026 Đặng Văn Khoa. Xây dựng với tâm huyết và công nghệ Web hiện đại.",
-
-    // CV Selection Modal
-    cv_modal_title: "Chọn Bản CV Đặng Văn Khoa",
-    cv_modal_subtitle: "Tùy chọn phiên bản ngôn ngữ CV bạn muốn xem hoặc tải về",
-    cv_vi_title: "CV Tiếng Việt",
-    cv_vi_sub: "Bản Tiếng Việt",
-    cv_vi_desc: "Hồ sơ năng lực lập trình phần mềm chi tiết bằng Tiếng Việt (PDF)",
-    cv_en_title: "English Resume",
-    cv_en_sub: "Bản Tiếng Anh",
-    cv_en_desc: "Full professional software developer resume in English (PDF)",
-    cv_view: "Xem Online",
-    cv_download: "Tải Về"
+  "vi": {
+    "meta_title": "Đặng Văn Khoa — Software Engineering Intern (Backend / Full-stack)",
+    "meta_desc": "Portfolio của Đặng Văn Khoa — sinh viên năm 4 Kỹ thuật Phần mềm, định hướng Backend / Full-stack. Dự án: quản lý spa đa cơ sở, BinSpa AI phân tích da và tư vấn laptop bằng AHP.",
+    "skip": "Bỏ qua đến nội dung chính",
+    "home_label": "Đặng Văn Khoa — về đầu trang",
+    "nav_label": "Điều hướng chính",
+    "nav_projects": "Dự án",
+    "nav_about": "Giới thiệu",
+    "nav_experience": "Kinh nghiệm",
+    "nav_contact": "Liên hệ",
+    "lang_label": "Ngôn ngữ",
+    "theme_to_dark": "Chuyển sang giao diện tối",
+    "theme_to_light": "Chuyển sang giao diện sáng",
+    "menu_open": "Mở menu",
+    "menu_close": "Đóng menu",
+    "close": "Đóng",
+    "hero_eyebrow": "Thực tập sinh Kỹ thuật Phần mềm · Backend / Full-stack",
+    "hero_lede": "Sinh viên năm 4 ngành Kỹ thuật Phần mềm. Tôi xây dựng ứng dụng web với Python Flask, PostgreSQL và React — từ thiết kế cơ sở dữ liệu, REST API và phân quyền đến giao diện người dùng. Các dự án tiêu biểu: quản lý spa đa cơ sở, tích hợp AI phân tích da và tư vấn laptop bằng AHP.",
+    "hero_cta_projects": "Xem dự án",
+    "hero_cta_cv": "Xem / tải CV",
+    "facts_label": "Thông tin nhanh",
+    "fact_looking_k": "Đang tìm",
+    "fact_looking_v": "Vị trí thực tập Backend hoặc Full‑stack",
+    "fact_edu_k": "Học vấn",
+    "fact_edu_v": "Kỹ thuật Phần mềm, ĐH Tài nguyên và Môi trường TP.HCM",
+    "fact_edu_years": "2022 – 04/2027 (dự kiến tốt nghiệp)",
+    "fact_intern_k": "Thực tập",
+    "fact_loc_k": "Khu vực",
+    "fact_loc_v": "TP. Hồ Chí Minh",
+    "projects_title": "Dự án nổi bật",
+    "projects_intro": "Ba dự án: quản lý spa đa cơ sở, phân tích da với BinSpa AI và tư vấn laptop bằng AHP. Khám phá giao diện, luồng xử lý và bản demo của từng dự án.",
+    "status_live": "Có demo trực tuyến",
+    "label_features": "Chức năng chính",
+    "label_stack": "Công nghệ",
+    "btn_demo": "Xem demo",
+    "btn_source": "Mã nguồn",
+    "btn_details": "Chi tiết dự án",
+    "sr_new_tab": "(mở tab mới)",
+    "p2_summary": "Hệ thống vận hành spa đa cơ sở: khách hàng đặt lịch, mua gói và theo dõi liệu trình; lễ tân, nhân viên, quản lý và admin làm việc theo quyền tại từng cơ sở.",
+    "p2_f1": "Đặt, đổi và hủy lịch; chọn cơ sở, dịch vụ, khung giờ và nhân viên còn trống.",
+    "p2_f2": "Phân quyền theo vai trò và cơ sở; xác thực JWT, OTP qua email và quản lý phiên.",
+    "p2_f3": "Quản lý gói và lượt liệu trình; thanh toán tiền mặt, VietQR/SePay theo cấu hình.",
+    "p2_f4": "Chấm công GPS, ca làm, công lương, chăm sóc khách hàng và báo cáo kinh doanh.",
+    "p2_img_main": "Bin Spa: chọn ngày giờ đặt lịch và nguồn thanh toán hoặc lượt liệu trình",
+    "p2_img_sub": "Bin Spa: trang tổng quan vận hành và lịch phục vụ của nhân viên",
+    "p1_summary": "Gợi ý laptop cho sinh viên theo ngành học và nhu cầu: lọc cứng theo điều kiện, AI chấm điểm sơ bộ để rút gọn danh sách, rồi dùng AHP so sánh cặp 8 tiêu chí để xếp hạng.",
+    "p1_img": "Giao diện hiện tại của hệ thống tư vấn laptop bằng AHP và AI",
+    "pd_context": "Bối cảnh",
+    "pd_features": "Chức năng chính",
+    "pd_decisions": "Kiến trúc & quyết định kỹ thuật",
+    "pd_evidence": "Kết quả & bằng chứng",
+    "pd_flow": "Luồng chính",
+    "pd_role": "Vai trò",
+    "pd_year": "Năm",
+    "pd_status": "Trạng thái",
+    "pd_stack": "Công nghệ",
+    "pd_screens": "Ảnh chụp màn hình",
+    "pd_show_shot": "Xem ảnh",
+    "pd_demo": "Mở bản demo",
+    "pd_source": "Mã nguồn trên GitHub",
+    "about_title": "Giới thiệu",
+    "about_p1": "Tôi là sinh viên năm 4 ngành Kỹ thuật Phần mềm tại Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh, dự kiến tốt nghiệp tháng 04/2027. Phần lớn dự án của tôi là ứng dụng web dùng Flask và PostgreSQL, trong đó tôi làm từ thiết kế cơ sở dữ liệu, API đến giao diện.",
+    "about_p2": "Tôi đang tìm vị trí thực tập Backend hoặc Full-stack để áp dụng kinh nghiệm thiết kế cơ sở dữ liệu, xây dựng REST API với JWT, phát triển giao diện React và tích hợp AI vào sản phẩm thực tế.",
+    "skills_title": "Kỹ năng theo nhóm",
+    "used_in": "Dùng trong",
+    "sk_db": "Cơ sở dữ liệu",
+    "sk_db_v": "PostgreSQL (thiết kế lược đồ, truy vấn SQL)",
+    "sk_tools": "Công cụ & kiểm thử",
+    "sk_tools_v": "Git, GitHub, Postman, VS Code; kiểm thử chức năng, hồi quy và API",
+    "sk_tools_proof": "Thực tập tại Automation Land",
+    "sk_other": "Khác",
+    "exp_title": "Kinh nghiệm & học vấn",
+    "exp_type_work": "Thực tập",
+    "work_role_1": "Thực Tập Sinh Phần Mềm",
+    "work_bullet_1": "Thực hiện kiểm thử chức năng, giao diện, hồi quy và API cơ bản theo yêu cầu dự án.",
+    "work_bullet_2": "Thiết kế test case, ghi nhận lỗi (bugs), xác minh bản sửa lỗi và phối hợp chặt chẽ với đội ngũ phát triển.",
+    "exp_type_edu": "Học vấn",
+    "edu_degree": "Sinh viên năm 4 - Ngành Kỹ thuật Phần mềm",
+    "edu_school": "Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh",
+    "edu_years": "2022 — 04/2027 (dự kiến tốt nghiệp)",
+    "edu_desc": "Đào tạo bài bản về tư duy thuật toán, thiết kế hệ thống phần mềm, cơ sở dữ liệu và quy trình phát triển Agile/Scrum.",
+    "exp_cv_link": "Xem CV đầy đủ",
+    "contact_title": "Liên hệ",
+    "contact_lede": "Tôi đang tìm vị trí thực tập Software Engineering hướng Backend hoặc Full-stack. Bạn có thể liên hệ trực tiếp qua email hoặc gửi tin nhắn bằng biểu mẫu.",
+    "c_phone": "Điện thoại",
+    "c_location": "Khu vực",
+    "c_cv_link": "Xem / tải CV (Tiếng Việt · English)",
+    "copy_email": "Sao chép email",
+    "copy_phone": "Sao chép số điện thoại",
+    "copied": "Đã sao chép",
+    "copy_failed": "Không sao chép được — hãy chọn và sao chép thủ công.",
+    "form_title": "Gửi tin nhắn",
+    "form_note": "Tất cả các trường đều bắt buộc.",
+    "form_name": "Họ và tên",
+    "form_email": "Email của bạn",
+    "form_subject": "Tiêu đề",
+    "form_message": "Nội dung",
+    "btn_send": "Gửi tin nhắn",
+    "sending": "Đang gửi…",
+    "err_name": "Vui lòng nhập họ và tên.",
+    "err_email": "Vui lòng nhập email.",
+    "err_email_invalid": "Email chưa đúng định dạng, ví dụ: ten@congty.com.",
+    "err_subject": "Vui lòng nhập tiêu đề.",
+    "err_message": "Vui lòng nhập nội dung.",
+    "err_message_short": "Nội dung cần ít nhất 10 ký tự.",
+    "form_fix": "Vui lòng kiểm tra lại các trường được đánh dấu.",
+    "form_success": "Đã gửi tin nhắn. Cảm ơn bạn — tôi sẽ phản hồi qua email.",
+    "form_error": "Chưa gửi được tin nhắn. Vui lòng thử lại hoặc email trực tiếp tới",
+    "form_local": "Trang đang mở dưới dạng file cục bộ nên không gửi được qua dịch vụ biểu mẫu.",
+    "form_local_link": "Mở ứng dụng email với nội dung này",
+    "footer_note": "Viết bằng HTML, CSS và JavaScript · Triển khai trên Vercel",
+    "back_top": "Lên đầu trang ↑",
+    "cv_desc": "Chọn phiên bản để xem trực tuyến hoặc tải về (PDF).",
+    "cv_vi": "Tiếng Việt",
+    "cv_en": "Tiếng Anh",
+    "cv_view": "Xem",
+    "cv_download": "Tải về",
+    "ai_summary": "Dự án thị giác máy tính phân tích ảnh da: phát hiện vùng tổn thương, phân loại và hiển thị kết quả trong Bin Spa. Có luồng chọn ảnh, đồng ý phân tích, xem kết quả và gợi ý dịch vụ.",
+    "ai_img": "BinSpa AI: chọn hoặc chụp ảnh, đồng ý phân tích và xem lịch sử soi da",
+    "ai_role": "AI & Backend Developer",
+    "ai_status": "Demo cần đăng nhập",
+    "sk_ai": "AI / Thị giác máy tính"
   },
-
-  en: {
-    // Header & Nav
-    nav_about: "About Me",
-    nav_skills: "Skills",
-    nav_projects: "Projects",
-    nav_experience: "Experience",
-    nav_education: "Education",
-    nav_contact: "Contact",
-    btn_download_cv: "Download CV",
-
-    // Hero Section
-    hero_badge: "Open for Software Developer Internship",
-    hero_greeting: "Hello, I'm",
-    hero_title: "Dang Van Khoa",
-    hero_role: "Software Engineering Intern",
-    hero_subtitle: "Passionate Full-Stack & Backend Developer specializing in Python Flask, ReactJS, PostgreSQL, RESTful APIs, and AI recommendation algorithms.",
-    hero_cta_projects: "Explore Projects",
-    hero_cta_contact: "Get In Touch",
-
-    // About Section
-    about_tag: "OVERVIEW",
-    about_title: "About Me",
-    about_text_1: "I am a 4th-year Software Engineering student at Ho Chi Minh City University of Natural Resources and Environment (2022 - 04/2027, expected graduation), with hands-on experience in building Full-stack web applications, RESTful Backend services, and recommendation systems using Python Flask & PostgreSQL.",
-    about_text_2: "Eager to apply strong foundations in database design, JWT authentication, Flutter mobile app development, and responsive UI engineering to deliver real-world software solutions.",
-    stat_projects: "Completed Projects",
-    stat_experience: "Months Internship",
-    stat_tech: "Technologies Used",
-    stat_passion: "Learning Passion",
-
-    // Skills Section
-    skills_tag: "EXPERTISE",
-    skills_title: "Skills & Tech Stack",
-    skills_desc: "A comprehensive set of programming languages, frameworks, and developer tools I actively use.",
-    cat_languages: "Programming Languages",
-    cat_backend: "Backend & API Services",
-    cat_database: "Databases",
-    cat_frontend: "Frontend & UI Design",
-    cat_tools: "Tools & Environment",
-    cat_softskills: "Soft Skills",
-
-    // Soft Skills Tags
-    skill_problem_solving: "Problem Solving",
-    skill_teamwork: "Teamwork & Collaboration",
-    skill_self_learning: "Self-learning & Research",
-    skill_communication: "Communication",
-    skill_time_management: "Time Management",
-
-    // Projects Section
-    projects_tag: "PORTFOLIO",
-    projects_title: "Featured Projects",
-    projects_desc: "Key software solutions I built, including AI Laptop Recommender, SPA Management Web, and Healthcare Booking App.",
-    filter_all: "All",
-    filter_fullstack: "Full-Stack",
-    filter_backend: "Backend & Mobile",
-    filter_ai: "AI & Data",
-    btn_demo: "Live Demo",
-    btn_github: "Source Code",
-    btn_details: "Details",
-
-    // Project Details
-    p1_title: "AI Laptop Recommendation System",
-    p1_role: "Full-stack Developer | 2025",
-    p1_desc: "An intelligent laptop recommendation web app using Analytic Hierarchy Process (AHP) decision scoring to deliver personalized recommendations based on CPU, RAM, GPU, price, and usage needs.",
-
-    p2_title: "SPA Management System",
-    p2_role: "Full-stack Developer | 2026",
-    p2_desc: "Comprehensive SPA management web platform featuring customer scheduling, service management, invoicing, real-time messaging, and admin dashboard.",
-
-    p3_title: "Medical Appointment Booking System (DLKB)",
-    p3_role: "Backend & Mobile Developer | 2026",
-    p3_desc: "Multi-role mobile application (Flutter) & modular Flask REST API platform for patients, doctors, and admins with JWT auth, online appointment booking, and notifications.",
-
-    // Experience & Education
-    exp_tag: "JOURNEY",
-    exp_title: "Experience & Education",
-    timeline_work: "Work Experience",
-    timeline_edu: "Education & Degree",
-    work_role_1: "Software Engineering Intern",
-    work_company_1: "Automation Land (04/2026 - 06/2026)",
-    work_bullet_1: "Executed functional, UI, regression, and API testing per project requirements.",
-    work_bullet_2: "Designed test cases, logged bugs, verified fixes, and collaborated closely with the software engineering team.",
-
-    edu_degree: "4th-Year Software Engineering Student",
-    edu_school: "Ho Chi Minh City University of Natural Resources and Environment",
-    edu_years: "2022 - 04/2027 (Expected Graduation)",
-    edu_desc: "Rigorous coursework in software architecture, database design, algorithms, web development, and Agile/Scrum practices.",
-
-    // Contact Section
-    contact_tag: "CONNECT",
-    contact_title: "Contact Me",
-    contact_desc: "Feel free to reach out for internship opportunities, job offers, or project collaborations.",
-    contact_phone: "Phone Number",
-    contact_email: "Email Address",
-    contact_location: "Location",
-    contact_github: "GitHub Profile",
-    btn_copy: "Copy",
-    copied_toast: "Copied to clipboard!",
-
-    form_name: "Full Name",
-    form_email: "Your Email",
-    form_subject: "Subject",
-    form_message: "Your Message",
-    btn_send: "Send Message",
-    form_success: "Thank you! Your message has been sent successfully.",
-    contact_presets_title: "Quick Message Presets for Recruiters:",
-    preset_interview: "Interview Offer",
-    preset_job: "Job Opportunity",
-    preset_transcript: "Request Resume & Transcript",
-
-    // Certifications Section
-    cert_tag: "CERTIFICATIONS",
-    cert_title: "Certificates & Achievements",
-    cert_desc: "Verified credentials, internship experience, and academic accomplishments.",
-    cert1_name: "Software Engineering Intern Certificate",
-    cert1_desc: "Successfully completed software testing & development internship, test case design, API verification, and bug tracking at Automation Land.",
-    cert2_name: "B.S. Software Engineering Candidate",
-    cert2_desc: "Software Engineering major at HCMUNRE, mastering full-stack architecture, relational database design, algorithms, and Agile workflows.",
-    cert3_name: "Python Flask Microservices & JWT",
-    cert3_desc: "Proficient in building standardized RESTful APIs, JWT role-based auth, password encryption, and modular Flask Blueprints.",
-    cert4_name: "PostgreSQL & Relational Database Design",
-    cert4_desc: "Relational schema design, SQL query optimization, ACID transaction management, and SQLAlchemy ORM integration.",
-
-    // GitHub & Stats
-    github_status: "🟢 Open for Software Intern Role",
-    stat_commits: "GitHub Commits",
-    stat_loc: "Lines of Code Written",
-    stat_repos: "Repositories",
-    stat_clean_code: "Clean Code & Git Flow",
-    lang_dist: "Primary Language Distribution",
-
-    // Footer
-    footer_text: "© 2026 Dang Van Khoa.",
-
-    // CV Selection Modal
-    cv_modal_title: "Select Resume Version",
-    cv_modal_subtitle: "Choose your preferred language version to view or download",
-    cv_vi_title: "Vietnamese Resume",
-    cv_vi_sub: "Vietnamese Version",
-    cv_vi_desc: "Detailed software development resume in Vietnamese (PDF)",
-    cv_en_title: "English Resume",
-    cv_en_sub: "English Version",
-    cv_en_desc: "Full professional software developer resume in English (PDF)",
-    cv_view: "View Online",
-    cv_download: "Download"
+  "en": {
+    "meta_title": "Đặng Văn Khoa — Software Engineering Intern (Backend / Full-stack)",
+    "meta_desc": "Portfolio of Đặng Văn Khoa — fourth-year Software Engineering student focused on backend and full-stack work. Projects: multi-branch spa management, BinSpa AI skin analysis and an AHP laptop recommender.",
+    "skip": "Skip to main content",
+    "home_label": "Đặng Văn Khoa — back to top",
+    "nav_label": "Main navigation",
+    "nav_projects": "Projects",
+    "nav_about": "About",
+    "nav_experience": "Experience",
+    "nav_contact": "Contact",
+    "lang_label": "Language",
+    "theme_to_dark": "Switch to dark theme",
+    "theme_to_light": "Switch to light theme",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "close": "Close",
+    "hero_eyebrow": "Software Engineering Intern · Backend / Full-stack",
+    "hero_lede": "Fourth-year Software Engineering student. I build web applications with Python Flask, PostgreSQL and React — from database design, REST APIs and access control to the user interface. Selected work: multi-branch spa management, AI skin analysis integration and an AHP laptop recommender.",
+    "hero_cta_projects": "View projects",
+    "hero_cta_cv": "View / download CV",
+    "facts_label": "At a glance",
+    "fact_looking_k": "Looking for",
+    "fact_looking_v": "A backend or full‑stack internship",
+    "fact_edu_k": "Education",
+    "fact_edu_v": "Software Engineering, HCMC University of Natural Resources and Environment",
+    "fact_edu_years": "2022 – 04/2027 (expected graduation)",
+    "fact_intern_k": "Internship",
+    "fact_loc_k": "Based in",
+    "fact_loc_v": "Ho Chi Minh City, Vietnam",
+    "projects_title": "Selected projects",
+    "projects_intro": "Three projects: multi-branch spa management, skin analysis with BinSpa AI and an AHP laptop recommender. Explore each interface, workflow and demo.",
+    "status_live": "Live demo",
+    "label_features": "Key features",
+    "label_stack": "Stack",
+    "btn_demo": "Live demo",
+    "btn_source": "Source code",
+    "btn_details": "Project details",
+    "sr_new_tab": "(opens in a new tab)",
+    "p2_summary": "A multi-branch spa operations system: customers book appointments, buy packages and track sessions; receptionists, staff, managers and admins work within role and branch permissions.",
+    "p2_f1": "Book, reschedule and cancel; choose a branch, service, time slot and available staff.",
+    "p2_f2": "Role and branch access control; JWT authentication, email OTP and session management.",
+    "p2_f3": "Packages and treatment sessions; cash and VietQR/SePay payments when configured.",
+    "p2_f4": "GPS attendance, shifts, payroll, customer care and business reports.",
+    "p2_img_main": "Bin Spa: booking date and time with payment or package session selection",
+    "p2_img_sub": "Bin Spa: operations dashboard and staff appointment schedule",
+    "p1_summary": "Recommends laptops for students by field of study and needs: hard filters first, an AI pre-score to shortlist, then AHP pairwise comparison across 8 criteria to rank.",
+    "p1_img": "Current interface of the AHP and AI laptop recommender",
+    "pd_context": "Context",
+    "pd_features": "Key features",
+    "pd_decisions": "Architecture & technical decisions",
+    "pd_evidence": "Outcome & evidence",
+    "pd_flow": "Main flow",
+    "pd_role": "Role",
+    "pd_year": "Year",
+    "pd_status": "Status",
+    "pd_stack": "Stack",
+    "pd_screens": "Screenshots",
+    "pd_show_shot": "Show screenshot",
+    "pd_demo": "Open live demo",
+    "pd_source": "Source code on GitHub",
+    "about_title": "About",
+    "about_p1": "I am a fourth-year Software Engineering student at Ho Chi Minh City University of Natural Resources and Environment, expected to graduate in 04/2027. Most of my projects are Flask and PostgreSQL web applications where I work from database design and APIs through to the interface.",
+    "about_p2": "I am looking for a backend or full-stack internship where I can apply database design, REST API development with JWT, React interfaces and AI integration to real products.",
+    "skills_title": "Skills by area",
+    "used_in": "Used in",
+    "sk_db": "Database",
+    "sk_db_v": "PostgreSQL (schema design, SQL queries)",
+    "sk_tools": "Tools & testing",
+    "sk_tools_v": "Git, GitHub, Postman, VS Code; functional, regression and API testing",
+    "sk_tools_proof": "Internship at Automation Land",
+    "sk_other": "Also used",
+    "exp_title": "Experience & education",
+    "exp_type_work": "Internship",
+    "work_role_1": "Software Engineering Intern",
+    "work_bullet_1": "Executed functional, UI, regression, and API testing per project requirements.",
+    "work_bullet_2": "Designed test cases, logged bugs, verified fixes, and collaborated closely with the software engineering team.",
+    "exp_type_edu": "Education",
+    "edu_degree": "4th-Year Software Engineering Student",
+    "edu_school": "Ho Chi Minh City University of Natural Resources and Environment",
+    "edu_years": "2022 — 04/2027 (expected graduation)",
+    "edu_desc": "Rigorous coursework in software architecture, database design, algorithms, web development, and Agile/Scrum practices.",
+    "exp_cv_link": "View full résumé",
+    "contact_title": "Contact",
+    "contact_lede": "I am looking for a backend or full-stack software engineering internship. Reach me directly by email or send a message with the form.",
+    "c_phone": "Phone",
+    "c_location": "Location",
+    "c_cv_link": "View / download CV (Vietnamese · English)",
+    "copy_email": "Copy email address",
+    "copy_phone": "Copy phone number",
+    "copied": "Copied",
+    "copy_failed": "Couldn’t copy — please select and copy it manually.",
+    "form_title": "Send a message",
+    "form_note": "All fields are required.",
+    "form_name": "Full name",
+    "form_email": "Your email",
+    "form_subject": "Subject",
+    "form_message": "Message",
+    "btn_send": "Send message",
+    "sending": "Sending…",
+    "err_name": "Please enter your name.",
+    "err_email": "Please enter your email.",
+    "err_email_invalid": "Please enter a valid email, e.g. name@company.com.",
+    "err_subject": "Please enter a subject.",
+    "err_message": "Please enter a message.",
+    "err_message_short": "The message needs at least 10 characters.",
+    "form_fix": "Please check the highlighted fields.",
+    "form_success": "Message sent. Thank you — I will reply by email.",
+    "form_error": "The message could not be sent. Please try again or email me directly at",
+    "form_local": "This page is opened as a local file, so the form service cannot be reached.",
+    "form_local_link": "Open your email app with this message",
+    "footer_note": "Built with HTML, CSS and JavaScript · Deployed on Vercel",
+    "back_top": "Back to top ↑",
+    "cv_desc": "Choose a version to view online or download (PDF).",
+    "cv_vi": "Vietnamese",
+    "cv_en": "English",
+    "cv_view": "View",
+    "cv_download": "Download",
+    "ai_summary": "A computer vision project for skin images: detect and classify lesion regions, then display results in Bin Spa. The interface covers image selection, consent, results and service suggestions.",
+    "ai_img": "BinSpa AI: capture or upload images, consent to analysis and view analysis history",
+    "ai_role": "AI & Backend Developer",
+    "ai_status": "Demo requires login",
+    "sk_ai": "AI / Computer vision"
   }
 };
 
-// --- State Management ---
-let currentLang = localStorage.getItem('portfolio_lang') || 'en';
-let currentTheme = localStorage.getItem('portfolio_theme') || 'dark';
+// --- Project details (dialog content) ---
+const projectData = {
+  "p2": {
+    "title": "Bin Spa — SPA Management System",
+    "year": "2026",
+    "role": "Full-stack Developer",
+    "live": true,
+    "demoUrl": "https://binspa.id.vn",
+    "githubUrl": "https://github.com/dangkhoa18052004/SPA",
+    "stack": [
+      "Python",
+      "Flask",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Ant Design",
+      "Tailwind CSS",
+      "Jinja",
+      "JWT",
+      "VietQR / SePay"
+    ],
+    "gallery": [
+      {
+        "file": "spa-booking-current",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Chọn ngày giờ, khung giờ trống và thanh toán hoặc dùng lượt liệu trình.",
+        "en": "Choose a date, available time slot, payment or package session."
+      },
+      {
+        "file": "spa-dashboard-current",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Tổng quan công việc và lịch phục vụ của nhân viên.",
+        "en": "Staff operations overview and appointment schedule."
+      },
+      {
+        "file": "spa-catalog",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Danh mục dịch vụ, thời lượng, giá và bộ lọc.",
+        "en": "Service catalogue, duration, pricing and filters."
+      },
+      {
+        "file": "spa-branches",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Quản lý nhân viên, cơ sở và vai trò quản lý.",
+        "en": "Staff, branches and manager roles."
+      },
+      {
+        "file": "spa-packages",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Gói chăm sóc: số buổi, hạn dùng và khu vực thanh toán VietQR.",
+        "en": "Treatment package sessions, validity and VietQR payment area."
+      },
+      {
+        "file": "spa-reports",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Báo cáo kinh doanh theo ngày và cơ sở.",
+        "en": "Business reporting by date and branch."
+      },
+      {
+        "file": "spa-home",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Trang chủ Bin Spa với giao diện hiện tại.",
+        "en": "Current Bin Spa home page."
+      }
+    ],
+    "vi": {
+      "summary": "Hệ thống vận hành spa đa cơ sở: khách hàng đặt lịch, mua gói và theo dõi liệu trình; lễ tân, nhân viên, quản lý và admin làm việc theo quyền tại từng cơ sở.",
+      "context": "Kết nối website khách hàng, cổng nhân viên và trang quản trị trong cùng hệ thống. Mỗi cơ sở có lịch hẹn và đội ngũ riêng; quyền truy cập được kiểm tra tại API theo vai trò và phạm vi cơ sở.",
+      "features": [
+        "Đặt, đổi và hủy lịch; chọn cơ sở, dịch vụ, khung giờ và nhân viên còn trống.",
+        "Phân quyền theo vai trò và cơ sở; xác thực JWT, OTP qua email và quản lý phiên.",
+        "Quản lý gói và lượt liệu trình; thanh toán tiền mặt, VietQR/SePay theo cấu hình.",
+        "Chấm công GPS, ca làm, công lương, chăm sóc khách hàng và báo cáo kinh doanh.",
+        "Chat, email, đánh giá và ưu đãi; trợ lý AI và phân tích da được tích hợp theo cấu hình."
+      ],
+      "decisions": [
+        "Flask xử lý API, nghiệp vụ và phân quyền; React/TypeScript cùng Jinja cung cấp giao diện.",
+        "PostgreSQL qua SQLAlchemy; Alembic/Flask-Migrate quản lý thay đổi lược đồ.",
+        "Kiểm tra phạm vi cơ sở tại API cho lịch hẹn, nhân viên và báo cáo.",
+        "Giá dịch vụ và thông tin gói được chốt theo giao dịch; tách báo cáo thu dịch vụ và bán gói."
+      ],
+      "flow": [
+        [
+          "Chọn cơ sở",
+          "Dịch vụ, ngày giờ và nhân viên"
+        ],
+        [
+          "Đặt lịch",
+          "Kiểm tra giờ trống và quyền truy cập"
+        ],
+        [
+          "Thanh toán",
+          "Tiền mặt, VietQR hoặc lượt liệu trình"
+        ],
+        [
+          "Vận hành",
+          "Ca làm, chấm công và công lương"
+        ],
+        [
+          "Báo cáo",
+          "Theo ngày và theo cơ sở"
+        ]
+      ],
+      "evidence": [
+        "Demo: binspa.id.vn; mã nguồn công khai tại GitHub/SPA.",
+        "Bộ ảnh giao diện mới ngày 04/12/2026 từ fixture của dự án, dùng dữ liệu demo.",
+        "Ảnh minh họa các luồng đặt lịch, quản lý cơ sở, gói và báo cáo."
+      ],
+      "status": "Có demo trực tuyến"
+    },
+    "en": {
+      "summary": "A multi-branch spa operations system: customers book appointments, buy packages and track sessions; receptionists, staff, managers and admins work within role and branch permissions.",
+      "context": "Connects the customer website, staff portal and admin interface. Each branch has its own appointments and team; APIs enforce role and branch permissions.",
+      "features": [
+        "Book, reschedule and cancel; choose a branch, service, time slot and available staff.",
+        "Role and branch access control; JWT authentication, email OTP and session management.",
+        "Packages and treatment sessions; cash and VietQR/SePay payments when configured.",
+        "GPS attendance, shifts, payroll, customer care and business reports.",
+        "Chat, email, reviews and promotions; optional AI assistant and skin analysis integration."
+      ],
+      "decisions": [
+        "Flask handles APIs, business rules and access control; React/TypeScript and Jinja provide the interfaces.",
+        "PostgreSQL through SQLAlchemy, with Alembic/Flask-Migrate for schema changes.",
+        "APIs enforce branch scope for appointments, staff and reports.",
+        "Service prices and package details are stored per transaction; reports distinguish service receipts from package sales."
+      ],
+      "flow": [
+        [
+          "Choose branch",
+          "Service, time and staff"
+        ],
+        [
+          "Book",
+          "Check availability and access"
+        ],
+        [
+          "Pay",
+          "Cash, VietQR or a package session"
+        ],
+        [
+          "Operate",
+          "Shifts, attendance and payroll"
+        ],
+        [
+          "Report",
+          "By date and branch"
+        ]
+      ],
+      "evidence": [
+        "Demo at binspa.id.vn; public source at GitHub/SPA.",
+        "Updated interface gallery dated 4 December 2026, using the project’s demo fixture.",
+        "Screens cover booking, branches, packages and reporting."
+      ],
+      "status": "Live demo"
+    }
+  },
+  "ai": {
+    "title": "BinSpa AI — Skin Analysis",
+    "year": "2026",
+    "role": "AI & Backend Developer",
+    "live": true,
+    "demoUrl": "https://binspa.id.vn/skin-analysis",
+    "githubUrl": null,
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Ultralytics",
+      "RT-DETR",
+      "EfficientNet-B0",
+      "RF-DETR",
+      "Flask API"
+    ],
+    "gallery": [
+      {
+        "file": "binspa-ai-home",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Giao diện soi da: chọn hoặc chụp ảnh, đồng ý phân tích và xem lịch sử.",
+        "en": "Skin analysis interface: capture or upload images, consent and history."
+      },
+      {
+        "file": "binspa-ai-upload",
+        "large": 1200,
+        "w": 1200,
+        "h": 532,
+        "vi": "Khung chọn camera hoặc tải tối đa ba ảnh, kèm sự đồng ý trước khi phân tích.",
+        "en": "Capture or upload up to three images, with consent before analysis."
+      }
+    ],
+    "vi": {
+      "summary": "Dự án thị giác máy tính phân tích ảnh da: phát hiện vùng tổn thương, phân loại và hiển thị kết quả trong Bin Spa. Có luồng chọn ảnh, đồng ý phân tích, xem kết quả và gợi ý dịch vụ.",
+      "context": "Tách bài toán thị giác máy tính thành dịch vụ AI và tích hợp kết quả vào website Bin Spa. Dự án có pipeline phát hiện–phân loại mụn và nhánh nghiên cứu C3 mở rộng nhóm tổn thương.",
+      "features": [
+        "Phát hiện vùng nghi tổn thương và phân loại trên ảnh da.",
+        "Pipeline hai giai đoạn RT-DETR-L và EfficientNet-B0; nhánh C3 nghiên cứu RF-DETR kết hợp B0.",
+        "UI hỗ trợ ảnh chụp/tải lên, sự đồng ý, lịch sử và xem vùng được đánh dấu.",
+        "Gợi ý dịch vụ theo kết quả qua tích hợp với Bin Spa."
+      ],
+      "decisions": [
+        "Tách dịch vụ suy luận AI khỏi backend quản lý spa; chuẩn hóa kết quả qua API.",
+        "Hiển thị kết quả theo mức tin cậy; hỗ trợ kết quả từ nhiều phiên bản engine.",
+        "Đánh giá detector, classifier và pipeline riêng để tránh dùng accuracy của crop thay cho toàn hệ thống."
+      ],
+      "flow": [
+        [
+          "Chọn ảnh",
+          "Camera hoặc tải ảnh"
+        ],
+        [
+          "Đồng ý",
+          "Xác nhận trước khi phân tích"
+        ],
+        [
+          "AI",
+          "Phát hiện và phân loại"
+        ],
+        [
+          "Kết quả",
+          "Vùng tổn thương và mức tin cậy"
+        ],
+        [
+          "Tích hợp",
+          "Lịch sử và gợi ý dịch vụ"
+        ]
+      ],
+      "evidence": [
+        "Demo tích hợp tại binspa.id.vn/skin-analysis, yêu cầu đăng nhập.",
+        "Ảnh giao diện chụp ngày 13/12/2026 từ fixture local của dự án SPA.",
+        "Nguyên mẫu nghiên cứu kỹ thuật; chưa được kiểm định lâm sàng."
+      ],
+      "status": "Demo cần đăng nhập"
+    },
+    "en": {
+      "summary": "A computer vision project for skin images: detect and classify lesion regions, then display results in Bin Spa. The interface covers image selection, consent, results and service suggestions.",
+      "context": "Separates computer vision inference into an AI service and integrates its output into Bin Spa. Includes a two-stage acne detection/classification pipeline and a C3 research branch for additional lesion groups.",
+      "features": [
+        "Detect and classify suspected lesion regions in skin images.",
+        "RT-DETR-L and EfficientNet-B0 two-stage pipeline; a C3 research branch combines RF-DETR with B0.",
+        "Image capture/upload, consent, history and marked regions in the UI.",
+        "Service suggestions through the Bin Spa integration."
+      ],
+      "decisions": [
+        "Separate AI inference from spa operations and normalize results through an API.",
+        "Confidence-aware display and support for saved results from multiple engine versions.",
+        "Evaluate detectors, classifiers and the full pipeline separately; crop accuracy does not describe full-image performance."
+      ],
+      "flow": [
+        [
+          "Select image",
+          "Camera or image upload"
+        ],
+        [
+          "Consent",
+          "Confirm before analysis"
+        ],
+        [
+          "AI",
+          "Detection and classification"
+        ],
+        [
+          "Results",
+          "Lesion regions and confidence"
+        ],
+        [
+          "Integration",
+          "History and service suggestions"
+        ]
+      ],
+      "evidence": [
+        "Integrated demo at binspa.id.vn/skin-analysis; login required.",
+        "Interface captured on 13 December 2026 from the SPA project’s local fixture.",
+        "Technical research prototype without clinical validation."
+      ],
+      "status": "Demo requires login"
+    }
+  },
+  "p1": {
+    "title": "AI Laptop Recommendation System",
+    "year": "2025",
+    "role": "Full-stack Developer",
+    "live": true,
+    "demoUrl": "https://analytic-hierarchy-process-one.vercel.app",
+    "githubUrl": "https://github.com/dangkhoa18052004/LAPTOP_1",
+    "backendUrl": "https://laptop-db.onrender.com",
+    "stack": [
+      "Python 3",
+      "Flask",
+      "SQLAlchemy",
+      "PostgreSQL (Neon)",
+      "Numpy / Pandas / Scikit-learn",
+      "React (Vite)",
+      "Tailwind CSS",
+      "Axios",
+      "Vercel",
+      "Render"
+    ],
+    "gallery": [
+      {
+        "file": "laptop-home-current",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Giao diện tư vấn laptop hiện tại. API tải lựa chọn đang trả lỗi 500 tại thời điểm kiểm tra.",
+        "en": "Current laptop recommender UI. The options API returned HTTP 500 during verification."
+      },
+      {
+        "file": "laptop-criteria-current",
+        "large": 1440,
+        "w": 1440,
+        "h": 1000,
+        "vi": "Các điều kiện ngân sách, thương hiệu, số phương án AHP và cấu hình kỹ thuật.",
+        "en": "Budget, brand, AHP shortlist size and technical constraints."
+      }
+    ],
+    "vi": {
+      "summary": "Hệ thống hỗ trợ ra quyết định chọn laptop, kết hợp lọc điều kiện, AI chấm điểm sơ bộ và AHP.",
+      "context": "Sinh viên chọn laptop phải so sánh nhiều thông số (CPU, RAM, GPU, màn hình, pin, trọng lượng, độ bền, khả năng nâng cấp) trong khi nhu cầu mỗi ngành khác nhau. Hệ thống chuyển ngành học và thói quen sử dụng thành trọng số tiêu chí, rồi xếp hạng các máy phù hợp.",
+      "features": [
+        "Bộ câu hỏi theo nhóm ngành, nhu cầu di chuyển, chơi game, ngân sách, hãng và điều kiện kỹ thuật (RAM, SSD, pin, màn hình, cân nặng).",
+        "Lọc cứng loại máy không đạt điều kiện; AI chấm điểm sơ bộ để rút gọn danh sách đưa vào AHP.",
+        "AHP: ma trận so sánh cặp 8 tiêu chí, kiểm tra tỉ số nhất quán CR < 0.1, tính trọng số và xếp hạng phương án.",
+        "API quản trị cho laptop, thương hiệu, tính năng; nhập dữ liệu hàng loạt từ file Excel."
+      ],
+      "decisions": [
+        "Tách frontend React (Vite) + Tailwind CSS triển khai trên Vercel và API Flask triển khai trên Render; PostgreSQL đặt trên Neon.",
+        "Rút gọn số phương án trước bước AHP (lọc cứng + AI chấm sơ bộ) để ma trận so sánh cặp chỉ gồm nhóm máy tiêu biểu.",
+        "Tính điểm bằng Numpy / Pandas / Scikit-learn; truy cập dữ liệu qua SQLAlchemy ORM; frontend gọi API bằng Axios."
+      ],
+      "flow": [
+        [
+          "Nhập nhu cầu",
+          "Ngành học, ngân sách, điều kiện kỹ thuật"
+        ],
+        [
+          "Lọc cứng",
+          "Loại máy không đạt điều kiện"
+        ],
+        [
+          "AI chấm sơ bộ",
+          "Rút gọn danh sách tiêu biểu"
+        ],
+        [
+          "AHP",
+          "So sánh cặp, CR < 0.1, trọng số"
+        ],
+        [
+          "Xếp hạng",
+          "Điểm phù hợp và lý do"
+        ]
+      ],
+      "evidence": [
+        "Frontend trực tuyến trên Vercel; mã nguồn công khai tại GitHub/LAPTOP_1.",
+        "Ảnh giao diện được chụp lại ngày 13/12/2026.",
+        "Tại thời điểm kiểm tra, API /api/form-options trả lỗi 500; chưa xác minh được luồng xếp hạng trực tuyến."
+      ],
+      "status": "Có demo trực tuyến"
+    },
+    "en": {
+      "summary": "A decision-support system for choosing a laptop, combining constraint filters, an AI pre-score and AHP.",
+      "context": "Students choosing a laptop have to weigh many specs (CPU, RAM, GPU, display, battery, weight, durability, upgradability) while needs differ by field of study. The system turns a student’s field and usage habits into criteria weights and ranks matching laptops.",
+      "features": [
+        "A questionnaire covering field of study, portability, gaming, budget, brand and technical constraints (RAM, SSD, battery, display, weight).",
+        "Hard filters drop laptops that miss the constraints; an AI pre-score shortlists the candidates passed to AHP.",
+        "AHP: pairwise comparison of 8 criteria, consistency ratio check (CR < 0.1), weight calculation and ranking.",
+        "Admin API for laptops, brands and features, with bulk import from Excel."
+      ],
+      "decisions": [
+        "React (Vite) + Tailwind CSS frontend on Vercel, separate Flask API on Render, PostgreSQL hosted on Neon.",
+        "Shrink the candidate set before AHP (hard filters + AI pre-score) so the pairwise matrix only holds a representative shortlist.",
+        "Scoring with Numpy / Pandas / Scikit-learn; data access via SQLAlchemy ORM; the frontend calls the API with Axios."
+      ],
+      "flow": [
+        [
+          "Input",
+          "Field of study, budget, constraints"
+        ],
+        [
+          "Hard filter",
+          "Drop laptops that miss constraints"
+        ],
+        [
+          "AI pre-score",
+          "Shortlist representative options"
+        ],
+        [
+          "AHP",
+          "Pairwise matrix, CR < 0.1, weights"
+        ],
+        [
+          "Ranking",
+          "Fit score with reasons"
+        ]
+      ],
+      "evidence": [
+        "Frontend on Vercel; public source at GitHub/LAPTOP_1.",
+        "Interface screenshots refreshed on 13 December 2026.",
+        "The /api/form-options endpoint returned HTTP 500 during verification; the online ranking flow could not be verified."
+      ],
+      "status": "Live demo"
+    }
+  }
+};
 
-// --- Initialize Page & Animations ---
-document.addEventListener('DOMContentLoaded', () => {
-  initLanguage();
-  initTheme();
-  initHeaderScroll();
-  initProjectFilters();
-  initContactForm();
-  initMobileMenu();
+const CONTACT_EMAIL = 'dangkhoa18052004qni@gmail.com';
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const CV_FILES = { vi: './CV_DANGVANKHOA_VI.pdf', en: './CV_DANG_VAN_KHOA_EN.pdf' };
 
-  // Modern Animation Modules (Phase 1 & Phase 2)
-  initScrollProgress();
-  initScrollReveal();
-  initTypingEffect();
-  initParticleCanvas();
-  initStatsCounter();
-  init3DTilt();
+// --- State ---
+const root = document.documentElement;
+let currentLang = root.lang === 'en' ? 'en' : 'vi';
+const supportsDialog = typeof HTMLDialogElement === 'function';
 
-  // Phase 2 Visual Upgrades
-  initCustomCursor();
-  initCardSpotlight();
-  initSkillProgress();
-  initProjectHoverSlideshow();
-  initBackToTop();
+function t(key) {
+  const value = translations[currentLang][key];
+  return value !== undefined ? value : translations.vi[key];
+}
 
-  // Phase 3 Advanced Visual Effects & Developer Features
-  initTimeGreeting();
-  initMagneticButtons();
-  initCommandPalette();
-  initAudioFX();
-  initSkillHighlighting();
+function store(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+}
 
-  // Phase 4 CLI Developer Terminal Engine
-  initCLITerminal();
+function read(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
 
-  // CV Interactive Spotlight & Particle Burst Effects
-  initCVCardSpotlight();
-});
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
 
 // --- Language Switcher ---
-function initLanguage() {
-  setLanguage(currentLang);
+function setLanguage(lang, persist) {
+  if (!translations[lang]) return;
+  currentLang = lang;
+  root.lang = lang;
+  if (persist) store('portfolio_lang', lang);
 
-  const langBtns = document.querySelectorAll('.lang-btn');
-  langBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const lang = e.currentTarget.getAttribute('data-lang');
-      if (lang && lang !== currentLang) {
-        currentLang = lang;
-        localStorage.setItem('portfolio_lang', lang);
-        setLanguage(lang);
-      }
-    });
-  });
-}
-
-function setLanguage(lang) {
-  // Update active state on language buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    if (btn.getAttribute('data-lang') === lang) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
-  });
-
-  // Update text content for elements with data-i18n
   document.querySelectorAll('[data-i18n]').forEach(elem => {
-    const key = elem.getAttribute('data-i18n');
-    if (translations[lang] && translations[lang][key]) {
-      elem.textContent = translations[lang][key];
-    }
+    const value = translations[lang][elem.getAttribute('data-i18n')];
+    if (value !== undefined) elem.textContent = value;
   });
 
-  // Update input placeholders
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(elem => {
-    const key = elem.getAttribute('data-i18n-placeholder');
-    if (translations[lang] && translations[lang][key]) {
-      elem.placeholder = translations[lang][key];
-    }
+  document.querySelectorAll('[data-i18n-attr]').forEach(elem => {
+    elem.getAttribute('data-i18n-attr').split(';').forEach(pair => {
+      const [attr, key] = pair.split(':').map(s => s.trim());
+      const value = translations[lang][key];
+      if (attr && value !== undefined) elem.setAttribute(attr, value);
+    });
   });
 
-  if (typeof initTimeGreeting === 'function') {
-    initTimeGreeting();
-  }
-}
-
-// --- Theme Switcher (Dark / Light) ---
-function initTheme() {
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  updateThemeIcon();
-
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', currentTheme);
-      localStorage.setItem('portfolio_theme', currentTheme);
-      updateThemeIcon();
-    });
-  }
-}
-
-function updateThemeIcon() {
-  const icon = document.querySelector('#themeToggle i');
-  if (icon) {
-    icon.className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-  }
-}
-
-// --- Header Scroll Effect ---
-function initHeaderScroll() {
-  const header = document.querySelector('.header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
-}
 
-// --- Mobile Navigation Drawer ---
-function initMobileMenu() {
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const navMenu = document.getElementById('navMenu');
+  document.querySelectorAll('[data-cv-link]').forEach(link => {
+    link.setAttribute('href', CV_FILES[lang]);
+  });
 
-  if (mobileBtn && navMenu) {
-    mobileBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-      const icon = mobileBtn.querySelector('i');
-      if (icon) {
-        icon.className = navMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
-      }
-    });
+  document.title = t('meta_title');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', t('meta_desc'));
 
-    // Close menu when clicking nav links
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        const icon = mobileBtn.querySelector('i');
-        if (icon) icon.className = 'fas fa-bars';
-      });
-    });
+  updateThemeLabel();
+  updateMenuLabel();
+  renderFormStatus();
+
+  const projectDialog = document.getElementById('projectDialog');
+  if (projectDialog && projectDialog.open && projectDialog.dataset.project) {
+    renderProject(projectDialog.dataset.project);
   }
+
+  root.classList.remove('i18n-pending');
 }
 
-// --- Project Filter Tabs ---
-function initProjectFilters() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterBtns.forEach(btn => {
+function initLanguage() {
+  setLanguage(currentLang, false);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category.includes(filter)) {
-          card.style.display = 'flex';
-          setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
-          setTimeout(() => { card.style.display = 'none'; }, 300);
-        }
-      });
+      if (btn.dataset.lang !== currentLang) setLanguage(btn.dataset.lang, true);
     });
   });
 }
 
-// --- Copy to Clipboard Toast Helper ---
-function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    showToast(translations[currentLang].copied_toast || 'Copied!');
-    if (typeof playSound === 'function') playSound('success');
-  }).catch(err => {
-    console.error('Copy failed', err);
+// --- Theme Switcher (Light / Dark) ---
+function currentTheme() {
+  return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function updateThemeLabel() {
+  const toggle = document.getElementById('themeToggle');
+  if (toggle) toggle.setAttribute('aria-label', currentTheme() === 'dark' ? t('theme_to_light') : t('theme_to_dark'));
+}
+
+function initTheme() {
+  const toggle = document.getElementById('themeToggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      store('portfolio_theme', next);
+      updateThemeLabel();
+    });
+  }
+
+  // Follow the OS setting until the visitor picks a theme explicitly
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (read('portfolio_theme')) return;
+    root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    updateThemeLabel();
   });
 }
 
-// --- Recruiter Quick Message Presets Helper ---
-function applyContactPreset(type) {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
-  const subjectInput = form.querySelector('input[name="_subject"]');
-  const messageInput = form.querySelector('textarea[name="message"]');
-  if (!subjectInput || !messageInput) return;
+// --- Header: scrolled state + current section ---
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  const isVi = currentLang === 'vi';
+  if (!('IntersectionObserver' in window)) return;
+  const links = new Map();
+  document.querySelectorAll('.nav-list a[href^="#"]').forEach(link => {
+    links.set(link.getAttribute('href').slice(1), link);
+  });
 
-  if (type === 'interview') {
-    subjectInput.value = isVi ? "Mời phỏng vấn vị trí Thực tập sinh Phần mềm (Software Intern)" : "Invitation to Interview for Software Engineering Intern";
-    messageInput.value = isVi ?
-      "Chào bạn Đặng Văn Khoa,\n\nChúng tôi đã xem qua Portfolio của bạn và rất ấn tượng với năng lực lập trình Python Flask, ReactJS và PostgreSQL. Chúng tôi muốn mời bạn tham gia buổi phỏng vấn vị trí Thực tập sinh Phát triển Phần mềm tại công ty.\n\nVui lòng phản hồi Email này hoặc liên hệ lại với chúng tôi nhé!" :
-      "Hello Dang Van Khoa,\n\nWe reviewed your Portfolio and are very impressed with your Python Flask, ReactJS, and PostgreSQL skills. We would like to invite you for an interview for the Software Engineering Intern position.\n\nPlease reply to this email or get back to us at your earliest convenience!";
-  } else if (type === 'job') {
-    subjectInput.value = isVi ? "Trao đổi cơ hội tuyển dụng & hợp tác phát triển dự án" : "Job & Project Collaboration Opportunity";
-    messageInput.value = isVi ?
-      "Chào Khoa,\n\nMình đại diện cho đội ngũ kỹ thuật muốn trao đổi với bạn về một số cơ hội công việc và dự án phát triển Web Full-Stack / Backend. Bạn có thể cho mình xin thời gian thuận tiện để trao đổi thêm không?" :
-      "Hello Khoa,\n\nI am representing our tech team and would like to discuss potential Full-Stack / Backend developer opportunities and project collaborations with you. When would be a good time to connect?";
-  } else if (type === 'transcript') {
-    subjectInput.value = isVi ? "Yêu cầu cung cấp thêm Bảng điểm & Hồ sơ cá nhân" : "Request for Academic Transcript & Further Profile Details";
-    messageInput.value = isVi ?
-      "Chào Đặng Văn Khoa,\n\nPhòng Tuyển dụng muốn xin thêm thông tin Bảng điểm quá trình học tập tại HCMUNRE và các bằng cấp liên quan của bạn để hoàn thiện hồ sơ ứng tuyển.\n\nCảm ơn bạn!" :
-      "Hello Dang Van Khoa,\n\nOur HR department would like to request your academic transcript from HCMUNRE and relevant certifications to finalize your application profile.\n\nThank you!";
-  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      const active = links.get(entry.target.id);
+      if (active) active.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
 
-  subjectInput.focus();
-  showToast(isVi ? '✨ Đã tự động điền mẫu tin nhắn!' : '✨ Preset message applied!');
-  if (typeof playSound === 'function') playSound('success');
-  if (typeof triggerParticleBurst === 'function') {
-    triggerParticleBurst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
-  }
+  links.forEach((_, id) => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
 }
 
-function showToast(message) {
-  const container = document.getElementById('toastContainer') || createToastContainer();
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--primary-accent);"></i> <span>${message}</span>`;
-  container.appendChild(toast);
+// --- Mobile Navigation ---
+const menuToggle = document.getElementById('menuToggle');
+const siteNav = document.getElementById('siteNav');
 
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(100%)';
-    setTimeout(() => toast.remove(), 300);
-  }, 2500);
+function isMenuOpen() {
+  return menuToggle && menuToggle.getAttribute('aria-expanded') === 'true';
 }
 
-function createToastContainer() {
-  const container = document.createElement('div');
-  container.id = 'toastContainer';
-  container.className = 'toast-container';
-  document.body.appendChild(container);
-  return container;
+function updateMenuLabel() {
+  if (menuToggle) menuToggle.setAttribute('aria-label', isMenuOpen() ? t('menu_close') : t('menu_open'));
 }
 
-// --- Interactive Project Modal Popup with Gallery & Deep Technical Details ---
-const projectData = {
-  p1: {
-    title: "AI Laptop Recommendation System",
-    role: "Full-stack Developer | Python Flask, ReactJS, PostgreSQL",
-    demoUrl: "https://analytic-hierarchy-process-one.vercel.app",
-    githubUrl: "https://github.com/dangkhoa18052004/LAPTOP_1.git",
-    backendUrl: "https://laptop-db.onrender.com",
-    gallery: [
-      "./assets/Laptop2026-07-30 171949 (2).png",
-      "./assets/Laptop2026-07-30 171949 (4).png",
-      "./assets/Laptop2026-07-30 171949 (9).png",
-      "./assets/Laptop2026-07-30 171949 (1).png",
-      "./assets/Laptop2026-07-30 171949 (3).png"
-    ],
-    techPills: ["Python 3", "Flask", "ReactJS (Vite)", "PostgreSQL", "AHP Algorithm", "Scikit-Learn", "Tailwind CSS", "Neon.tech Cloud DB", "Render", "Vercel"],
-    architectureNodes: [
-      { icon: "fa-sliders-h", titleVi: "1. Nhập Tiêu Chí", titleEn: "1. Input Criteria", descVi: "Chọn ưu tiên Giá, CPU, RAM, GPU", descEn: "Set Price, CPU, RAM, GPU weights" },
-      { icon: "fa-calculator", titleVi: "2. Thuật Toán AHP", titleEn: "2. AHP Engine", descVi: "Ma trận so sánh & CR < 0.1", descEn: "Pairwise matrix & CR < 0.1 check" },
-      { icon: "fa-brain", titleVi: "3. AI Scoring", titleEn: "3. AI Scoring", descVi: "Scikit-Learn / Numpy ranking", descEn: "Vectorized score calculation" },
-      { icon: "fa-database", titleVi: "4. PostgreSQL DB", titleEn: "4. PostgreSQL DB", descVi: "Truy vấn danh mục laptop Cloud", descEn: "Query cloud specs dataset" },
-      { icon: "fa-list-ol", titleVi: "5. Kết Quả Gợi Ý", titleEn: "5. Ranked Results", descVi: "Hiển thị danh sách xếp hạng", descEn: "Personalized recommendation list" }
-    ],
-    vi: {
-      summary: "Ứng dụng web thông minh giúp người dùng lựa chọn laptop tối ưu nhất bằng cách kết hợp thuật toán Phân tích Thứ bậc Analytic Hierarchy Process (AHP) với các mô hình Trí tuệ Nhân tạo (AI) cá nhân hóa.",
-      objective: "Giải quyết bài toán đắn đo của người mua khi đứng trước hàng trăm mẫu laptop trên thị trường. Hệ thống chuẩn hóa các thông số kỹ thuật phức tạp (CPU, RAM, GPU, Ổ cứng, Trọng lượng, Mức giá) thành bộ chỉ số điểm phù hợp chính xác với nhu cầu học tập, làm việc, gaming hoặc thiết kế đồ họa.",
-      modules: [
-        "<strong>Thuật toán Phân tích Thứ bậc (AHP):</strong> Xây dựng ma trận so sánh cặp (Pairwise Comparison Matrix), kiểm tra chỉ số nhất quán Consistency Ratio (CR < 0.1) để tính trọng số đa tiêu chí theo sở thích người dùng.",
-        "<strong>Chấm điểm & Gợi ý cá nhân hóa:</strong> Sử dụng thư viện Numpy/Pandas/Scikit-Learn tính toán ma trận điểm cho từng dòng laptop, xếp hạng danh sách đề xuất từ cao xuống thấp.",
-        "<strong>Hệ thống Quản trị Admin:</strong> Cung cấp bảng điều khiển quản lý danh mục Laptop, Thương hiệu, Chức năng và hỗ trợ nạp dữ liệu hàng loạt từ file Excel.",
-        "<strong>Hệ thống RESTful API & Cloud Database:</strong> Xây dựng backend Flask chuẩn RESTful API, kết nối Cơ sở dữ liệu Cloud PostgreSQL tại Neon.tech, deploy tự động trên Render & Vercel."
-      ],
-      architecture: "Frontend xây dựng với ReactJS (Vite) + Tailwind CSS, giao tiếp qua Axios API với Backend Python Flask. Dữ liệu được lưu trữ trên PostgreSQL Cloud (Neon.tech)."
-    },
-    en: {
-      summary: "An intelligent web application helping users select the ideal laptop by combining the Analytic Hierarchy Process (AHP) multi-criteria decision algorithm with personalized AI scoring models.",
-      objective: "Solves the decision-making bottleneck for buyers faced with hundreds of laptop configurations. The system standardizes technical specs (CPU, RAM, GPU, Storage, Weight, Price) into compatibility scores tailored to gaming, graphic design, software engineering, or office work.",
-      modules: [
-        "<strong>Analytic Hierarchy Process (AHP) Engine:</strong> Constructs pairwise comparison matrices and computes consistency ratio (CR < 0.1) to dynamically calculate criteria weights based on user preferences.",
-        "<strong>Personalized AI Scoring:</strong> Leverages Numpy, Pandas, and Scikit-Learn to compute score matrices and rank recommended laptops in real-time.",
-        "<strong>Admin Management System:</strong> Comprehensive dashboard for managing laptop models, brands, specs, and bulk importing dataset from Excel files.",
-        "<strong>RESTful API & Cloud DB Architecture:</strong> Modular Flask RESTful APIs connected to Cloud PostgreSQL on Neon.tech, deployed seamlessly on Render and Vercel."
-      ],
-      architecture: "Frontend built with ReactJS (Vite) + Tailwind CSS, communicating via Axios REST APIs with Python Flask backend. Data persistence handled by PostgreSQL Cloud (Neon.tech)."
-    }
-  },
+function setMenu(open, returnFocus) {
+  if (!menuToggle || !siteNav) return;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  siteNav.classList.toggle('is-open', open);
+  updateMenuLabel();
+  if (!open && returnFocus) menuToggle.focus();
+}
 
-  p2: {
-    title: "SPA Management System",
-    role: "Full-stack Developer | Python Flask, JavaScript, PostgreSQL",
-    demoUrl: "https://binspa.id.vn",
-    githubUrl: "https://github.com/dangkhoa18052004/SPA.git",
-    gallery: [
-      "./assets/Spa2026-07-30 172033 (1).png",
-      "./assets/Spa2026-07-30 172033 (2).png",
-      "./assets/Spa2026-07-30 172033 (4).png",
-      "./assets/Spa2026-07-30 172033 (11).png",
-      "./assets/Spa2026-07-30 172033 (3).png"
-    ],
-    techPills: ["Python", "Flask", "PostgreSQL", "Flask-SQLAlchemy", "Flask-JWT-Extended", "Flask-Mail & Resend", "MoMo Payment API", "JavaScript ES6", "HTML5 & CSS3"],
-    architectureNodes: [
-      { icon: "fa-user-lock", titleVi: "1. JWT & Email OTP", titleEn: "1. JWT & Email Auth", descVi: "Phân quyền & OTP xác thực", descEn: "Role auth & OTP verification" },
-      { icon: "fa-calendar-check", titleVi: "2. Slot Booking", titleEn: "2. Slot Booking", descVi: "Đặt lịch & chọn kỹ thuật viên", descEn: "Real-time slot reservation" },
-      { icon: "fa-qrcode", titleVi: "3. MoMo Payment", titleEn: "3. MoMo Payment", descVi: "Thanh toán QR & Webhook IPN", descEn: "MoMo QR gateway & IPN" },
-      { icon: "fa-comments", titleVi: "4. Live Chat", titleEn: "4. Live Chat", descVi: "Nhắn tin tư vấn thời gian thực", descEn: "Real-time customer support" },
-      { icon: "fa-database", titleVi: "5. PostgreSQL DB", titleEn: "5. PostgreSQL DB", descVi: "Lưu lịch hẹn, hóa đơn & chat", descEn: "Persist bookings & invoices" }
-    ],
-    vi: {
-      summary: "Nền tảng Web Application quản lý vận hành toàn diện cho trung tâm SPA, hỗ trợ số hóa toàn bộ quy trình từ đặt lịch, chăm sóc khách hàng, quản lý nhân sự đến thanh toán trực tuyến.",
-      objective: "Số hóa và tối ưu hóa các nghiệp vụ vận hành spa hàng ngày: giúp khách hàng chủ động chọn dịch vụ và đặt lịch trực tuyến, nhân viên dễ dàng theo dõi ca làm việc, quản lý theo dõi doanh thu và hóa đơn theo thời gian thực.",
-      modules: [
-        "<strong>Xác thực & Phân quyền bảo mật:</strong> Đăng ký, đăng nhập xác thực bằng JWT Extended, mã hóa mật khẩu, kích hoạt tài khoản qua OTP Email (Flask-Mail & Resend).",
-        "<strong>Đặt lịch hẹn trực tuyến:</strong> Khách hàng chọn dịch vụ, kỹ thuật viên và khung giờ làm việc còn rảnh. Hệ thống tự động gửi Email xác nhận lịch hẹn.",
-        "<strong>Tích hợp Thanh toán MoMo Sandbox:</strong> Tạo mã QR thanh toán trực tuyến MoMo, xử lý Webhook IPN tự động cập nhật trạng thái hóa đơn.",
-        "<strong>Nhắn tin & Chat thời gian thực:</strong> Hệ thống chat tương tác trực tiếp giữa khách hàng và nhân viên tư vấn, lưu vết lịch sử tin nhắn.",
-        "<strong>Dashboard Thống kê & Quản lý:</strong> Quản lý bảng lương nhân viên, ca làm việc, thống kê doanh thu, trạng thái đặt lịch và tổng quan hoạt động kinh doanh."
-      ],
-      architecture: "Backend Flask tổ chức theo cấu trúc Application Package (routes, services, models), ORM Flask-SQLAlchemy kết nối PostgreSQL. Giao diện Jinja2 Templates kết hợp JavaScript ES6 và CSS3 responsive."
-    },
-    en: {
-      summary: "An end-to-end SPA Management Web Platform digitizing daily operational workflows including customer booking, employee shift management, real-time consultation, and online payment processing.",
-      objective: "Automates spa business operations: enables customers to browse services and book appointments 24/7, helps managers track employee payroll/shifts, and generates real-time financial dashboards.",
-      modules: [
-        "<strong>Security & Auth System:</strong> User registration, JWT-based authentication, password hashing, and account verification via Email OTP (Flask-Mail & Resend API).",
-        "<strong>Online Service Booking:</strong> Interactive slot selection, staff assignment checks, and automated email appointment confirmations.",
-        "<strong>MoMo Sandbox Payment Integration:</strong> Dynamic QR code generation, online payment gateways, and automated IPN webhook handling for instant status updates.",
-        "<strong>Real-time Messaging & Chat:</strong> Direct consultation messaging between customers and spa support staff with read-status tracking.",
-        "<strong>Management Dashboard & Analytics:</strong> Employee shift tracking, payroll calculation, revenue analytics, and overall business metrics reporting."
-      ],
-      architecture: "Backend Flask engineered with modular Package architecture (routes, services, models) using Flask-SQLAlchemy with PostgreSQL. Responsive Jinja2 Frontend powered by vanilla JS & modern CSS3."
-    }
-  },
+function initMobileMenu() {
+  if (!menuToggle || !siteNav) return;
 
-  p3: {
-    title: "Medical Appointment Booking System (DLKB)",
-    role: "Backend & Mobile Developer | Flask, Flutter, PostgreSQL",
-    demoUrl: null,
-    githubUrl: "https://github.com/dangkhoa18052004/DLKB.git",
-    gallery: [
-      "./assets/project-medical.png"
-    ],
-    techPills: ["Flutter", "Dart", "Provider", "Dio / HTTP", "Flask REST API", "PostgreSQL", "Flask-JWT-Extended", "Flask-Bcrypt", "Syncfusion Charts", "QR Flutter"],
-    architectureNodes: [
-      { icon: "fa-mobile-alt", titleVi: "1. App Mobile Flutter", titleEn: "1. Flutter Mobile Client", descVi: "Provider State & Secure Store", descEn: "Provider State & Secure Storage" },
-      { icon: "fa-user-shield", titleVi: "2. Bearer JWT Auth", titleEn: "2. Bearer JWT Auth", descVi: "Phân quyền Patient/Doctor/Admin", descEn: "Patient/Doctor/Admin Roles" },
-      { icon: "fa-cubes", titleVi: "3. Flask Blueprints", titleEn: "3. Flask Blueprints", descVi: "RESTful APIs chuyên biệt", descEn: "Modular REST API Blueprints" },
-      { icon: "fa-database", titleVi: "4. PostgreSQL DB", titleEn: "4. PostgreSQL DB", descVi: "SQLAlchemy ORM Data Engine", descEn: "SQLAlchemy ORM Data Persistence" },
-      { icon: "fa-qrcode", titleVi: "5. Digital Pass QR", titleEn: "5. Digital Pass QR", descVi: "Tạo mã QR phiếu khám bệnh", descEn: "Dynamic Appointment QR Pass" }
-    ],
-    vi: {
-      summary: "Hệ thống đặt lịch khám bệnh đa nền tảng kết hợp ứng dụng di động Flutter với hệ thống dịch vụ Backend RESTful API Flask và cơ sở dữ liệu PostgreSQL.",
-      objective: "Số hóa quy trình đăng ký khám chữa bệnh tại các phòng khám/bệnh viện: giúp bệnh nhân tra cứu chuyên khoa, tìm bác sĩ phù hợp, chọn khung giờ còn trống và đăng ký lịch khám nhanh chóng, giảm thiểu thời gian chờ đợi.",
-      modules: [
-        "<strong>Phân quyền Đa vai trò (Multi-Role):</strong> Hỗ trợ 3 nhóm người dùng riêng biệt trên ứng dụng: Patient (Bệnh nhân), Doctor (Bác sĩ), và Admin (Quản trị viên) với hệ thống xác thực JWT Bearer Token.",
-        "<strong>Ứng dụng di động Flutter (Frontend):</strong> Quản lý state bằng Provider, xử lý API bằng Dio/HTTP, bảo mật lưu trữ bằng Flutter Secure Storage, hiển thị lịch và mã QR khám bệnh.",
-        "<strong>Kiến trúc Backend RESTful API (Flask):</strong> Chia nhỏ API thành các Blueprints chuyên biệt (auth, booking, patient, doctor, admin, payment, notifications, stats, search, reset-password).",
-        "<strong>Quản lý Lịch khám & Thống kê:</strong> Bác sĩ theo dõi danh sách bệnh nhân đăng ký theo ngày, Admin quản lý danh mục chuyên khoa, tài khoản bác sĩ và thống kê ca khám."
-      ],
-      architecture: "Ứng dụng di động Flutter kết nối qua RESTful API với Flask Server. Backend xử lý dữ liệu với Flask-SQLAlchemy ORM trên cơ sở dữ liệu PostgreSQL."
-    },
-    en: {
-      summary: "A cross-platform healthcare appointment booking system combining a Flutter Mobile App frontend with modular Flask RESTful APIs and PostgreSQL database backend.",
-      objective: "Digitizes hospital appointment registration: allows patients to search medical specialties, find qualified doctors, view real-time available time slots, and confirm online bookings instantly.",
-      modules: [
-        "<strong>Multi-Role Authorization:</strong> Strict role-based access control supporting Patient, Doctor, and Admin personas using JWT Bearer Token authentication.",
-        "<strong>Flutter Mobile Application:</strong> State management powered by Provider, network requests via Dio/HTTP, secure local storage, interactive calendar date pickers, and QR appointment passes.",
-        "<strong>Modular Flask REST API Backend:</strong> Organized into modular Blueprints (auth, booking, patient, doctor, admin, payment, notifications, stats, search, reset-password).",
-        "<strong>Doctor Schedule & Admin Portal:</strong> Real-time patient queues for doctors, specialty/doctor profile management, and appointment volume statistics."
-      ],
-      architecture: "Flutter cross-platform mobile client consuming JSON REST APIs served by Flask Python backend. Database persistence layer built with PostgreSQL and SQLAlchemy ORM."
-    }
-  }
-};
+  menuToggle.addEventListener('click', () => setMenu(!isMenuOpen(), false));
 
-function openProjectModal(projectId) {
-  const data = projectData[projectId];
+  siteNav.querySelectorAll('.nav-list a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false, false));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isMenuOpen()) setMenu(false, true);
+  });
+
+  document.addEventListener('click', e => {
+    if (isMenuOpen() && !e.target.closest('.site-header')) setMenu(false, false);
+  });
+
+  window.matchMedia('(min-width: 900px)').addEventListener('change', e => {
+    if (e.matches) setMenu(false, false);
+  });
+}
+
+// --- Dialogs (CV + project details) ---
+let dialogOpener = null;
+
+function openDialog(dialog, opener) {
+  if (!dialog || dialog.open) return;
+  if (isMenuOpen()) setMenu(false, false);
+  dialogOpener = opener || document.activeElement;
+  dialog.showModal();
+}
+
+function initDialogs() {
+  if (!supportsDialog) return;
+
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll('[data-close-dialog]').forEach(btn => {
+      btn.addEventListener('click', () => dialog.close());
+    });
+    dialog.addEventListener('close', () => {
+      if (dialogOpener && document.contains(dialogOpener)) dialogOpener.focus();
+      dialogOpener = null;
+    });
+  });
+
+  const cvDialog = document.getElementById('cvDialog');
+  document.querySelectorAll('[data-open-cv]').forEach(link => {
+    link.addEventListener('click', e => {
+      // Let modified clicks (new tab, download) behave like a normal link
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openDialog(cvDialog, link);
+    });
+  });
+
+  const projectDialog = document.getElementById('projectDialog');
+  document.querySelectorAll('[data-project]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      renderProject(btn.dataset.project);
+      openDialog(projectDialog, btn);
+      projectDialog.querySelector('.dialog-scroll').scrollTop = 0;
+    });
+  });
+}
+
+function imageSources(item) {
+  const small = `./assets/img/${item.file}-800.webp`;
+  const srcset = item.large ? `${small} 800w, ./assets/img/${item.file}-1600.webp ${item.large}w` : `${small} 800w`;
+  return { small, srcset };
+}
+
+function renderProject(id) {
+  const data = projectData[id];
   if (!data) return;
+  const content = data[currentLang];
+  const dialog = document.getElementById('projectDialog');
+  dialog.dataset.project = id;
 
-  const modalOverlay = document.getElementById('projectModal');
-  const modalBody = document.getElementById('modalBody');
+  document.getElementById('pd-head').innerHTML = `
+    <p class="project-meta">
+      <span>${data.year}</span><span aria-hidden="true">·</span><span>${escapeHtml(data.role)}</span>
+    </p>
+    <h2 class="dialog-title" id="pd-title">${escapeHtml(data.title)}</h2>
+    <p class="dialog-sub">${escapeHtml(content.summary)}</p>`;
 
-  const content = data[currentLang] || data['vi'];
-  const isVi = currentLang === 'vi';
-
-  // Build Gallery Thumbnails HTML if multiple images exist
   let galleryHtml = '';
-  if (data.gallery && data.gallery.length > 0) {
-    const mainImg = data.gallery[0];
-    const thumbsHtml = data.gallery.map((imgSrc, idx) => `
-      <div class="modal-thumb-item ${idx === 0 ? 'active' : ''}" onclick="changeModalMainImage(this, '${imgSrc}')">
-        <img src="${imgSrc}" alt="${data.title} screenshot ${idx + 1}">
-      </div>
-    `).join('');
+  if (data.gallery.length) {
+    const first = data.gallery[0];
+    const firstSrc = imageSources(first);
+    const thumbs = data.gallery.length > 1 ? `
+      <div class="pd-thumbs" role="group" aria-label="${escapeHtml(t('pd_screens'))}">
+        ${data.gallery.map((item, idx) => `
+          <button type="button" class="pd-thumb" data-shot="${idx}" ${idx === 0 ? 'aria-current="true"' : ''}
+            aria-label="${escapeHtml(`${t('pd_show_shot')} ${idx + 1}: ${item[currentLang]}`)}">
+            <img src="./assets/img/${item.file}-800.webp" alt="" width="96" height="60" loading="lazy">
+          </button>`).join('')}
+      </div>` : '';
 
     galleryHtml = `
-      <div class="modal-gallery-main">
-        <img id="modalMainImg" src="${mainImg}" alt="${data.title}">
-      </div>
-      ${data.gallery.length > 1 ? `<div class="modal-thumbs-grid">${thumbsHtml}</div>` : ''}
-    `;
+      <div class="pd-gallery">
+        <figure>
+          <img id="pd-main-img" src="${firstSrc.small}" srcset="${firstSrc.srcset}" sizes="(min-width: 900px) 840px, 100vw"
+            width="${first.w}" height="${first.h}" alt="${escapeHtml(first[currentLang])}">
+          <figcaption id="pd-caption">${escapeHtml(first[currentLang])}</figcaption>
+        </figure>
+        ${thumbs}
+      </div>`;
   }
 
-  // Build Tech Pills HTML
-  const techPillsHtml = data.techPills ? data.techPills.map(pill => `<span class="modal-tech-pill">${pill}</span>`).join('') : '';
+  const list = items => `<ul class="dash-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+  const links = [];
+  if (data.demoUrl) {
+    links.push(`<a class="btn btn-primary btn-sm" href="${data.demoUrl}" target="_blank" rel="noopener">${escapeHtml(t('pd_demo'))}
+      <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg><span class="visually-hidden">${escapeHtml(t('sr_new_tab'))}</span></a>`);
+  }
+  if (data.githubUrl) {
+    links.push(`<a class="btn btn-outline btn-sm" href="${data.githubUrl}" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>${escapeHtml(t('pd_source'))}<span class="visually-hidden">${escapeHtml(t('sr_new_tab'))}</span></a>`);
+  }
+  if (data.backendUrl) {
+    links.push(`<a class="text-link" href="${data.backendUrl}" target="_blank" rel="noopener">API · ${escapeHtml(data.backendUrl.replace('https://', ''))}
+      <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>`);
+  }
 
-  // Build Modules List HTML
-  const modulesHtml = content.modules.map(mod => `<li>${mod}</li>`).join('');
-
-  modalBody.innerHTML = `
-    <h3>${data.title}</h3>
-    <div class="modal-role">${data.role}</div>
-
+  document.getElementById('pd-body').innerHTML = `
     ${galleryHtml}
-
-    <div class="modal-tech-pills">
-      ${techPillsHtml}
-    </div>
-
-    <div class="modal-section-title">
-      <i class="fas fa-bullseye"></i> ${isVi ? 'Tổng Quan & Mục Tiêu Dự Án' : 'Overview & Project Objective'}
-    </div>
-    <p class="modal-text"><strong>${isVi ? 'Tóm tắt:' : 'Summary:'}</strong> ${content.summary}</p>
-    <p class="modal-text"><strong>${isVi ? 'Mục tiêu giải quyết:' : 'Problem Solved:'}</strong> ${content.objective}</p>
-
-    <div class="modal-section-title">
-      <i class="fas fa-cubes"></i> ${isVi ? 'Các Tính Năng & Module Chi Tiết' : 'Key Modules & Detailed Features'}
-    </div>
-    <ul class="modal-feature-list">
-      ${modulesHtml}
-    </ul>
-
-    <div class="modal-section-title">
-      <i class="fas fa-project-diagram"></i> ${isVi ? 'Kiến Trúc & Luồng Dữ Liệu Hệ Thống' : 'System Architecture & Data Flow'}
-    </div>
-    <p class="modal-text">${content.architecture}</p>
-
-    <!-- Dynamic Architecture Diagram Flow Visualizer -->
-    ${data.architectureNodes ? `
-      <div class="arch-flow-container">
-        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-accent); margin-bottom: 0.75rem; text-transform: uppercase;">
-          <i class="fas fa-sitemap"></i> ${isVi ? 'Sơ Đồ Dòng Chảy Dữ Liệu (Interactive Flow)' : 'Interactive Data Flow Diagram'}
-        </div>
-        <div class="arch-flow-grid">
-          ${data.architectureNodes.map((node, i) => `
-            <div class="arch-node">
-              <div class="arch-node-icon"><i class="fas ${node.icon}"></i></div>
-              <div class="arch-node-title">${isVi ? node.titleVi : node.titleEn}</div>
-              <div class="arch-node-desc">${isVi ? node.descVi : node.descEn}</div>
-            </div>
-            ${i < data.architectureNodes.length - 1 ? `<div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>` : ''}
-          `).join('')}
-        </div>
+    <div class="pd-grid">
+      <div>
+        <section class="pd-section"><h3>${escapeHtml(t('pd_context'))}</h3><p>${escapeHtml(content.context)}</p></section>
+        <section class="pd-section"><h3>${escapeHtml(t('pd_features'))}</h3>${list(content.features)}</section>
+        <section class="pd-section"><h3>${escapeHtml(t('pd_decisions'))}</h3>${list(content.decisions)}</section>
+        <section class="pd-section"><h3>${escapeHtml(t('pd_evidence'))}</h3>${list(content.evidence)}</section>
       </div>
-    ` : ''}
-
-    <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-      ${data.demoUrl ? `
-        <a href="${data.demoUrl}" target="_blank" class="btn btn-primary" style="padding: 0.65rem 1.4rem; font-size: 0.9rem;">
-          <i class="fas fa-external-link-alt"></i> ${isVi ? 'Truy Cập Demo Website' : 'Visit Live Demo'}
-        </a>
-      ` : ''}
-      ${data.githubUrl ? `
-        <a href="${data.githubUrl}" target="_blank" class="btn btn-secondary" style="padding: 0.65rem 1.4rem; font-size: 0.9rem; border-color: var(--primary-accent); color: var(--text-main);">
-          <i class="fab fa-github"></i> ${isVi ? 'Xem Mã Nguồn GitHub' : 'View GitHub Source Code'}
-        </a>
-      ` : ''}
+      <div>
+        <dl class="pd-facts">
+          <div><dt>${escapeHtml(t('pd_role'))}</dt><dd>${escapeHtml(data.role)}</dd></div>
+          <div><dt>${escapeHtml(t('pd_year'))}</dt><dd>${data.year}</dd></div>
+          <div><dt>${escapeHtml(t('pd_status'))}</dt><dd><span class="status ${data.live ? 'status-live' : ''}">${escapeHtml(content.status)}</span></dd></div>
+          <div><dt>${escapeHtml(t('pd_stack'))}</dt><dd>${data.stack.map(escapeHtml).join(' · ')}</dd></div>
+        </dl>
+        <section class="pd-section">
+          <h3>${escapeHtml(t('pd_flow'))}</h3>
+          <ol class="pd-flow">${content.flow.map(([title, desc]) => `<li><div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(desc)}</span></div></li>`).join('')}</ol>
+        </section>
+      </div>
     </div>
-  `;
+    ${links.length ? `<div class="pd-links">${links.join('')}</div>` : ''}`;
 
-  modalOverlay.classList.add('active');
-}
-
-function changeModalMainImage(thumbElem, imgSrc) {
-  const mainImg = document.getElementById('modalMainImg');
-  if (mainImg) {
-    mainImg.style.opacity = '0.3';
-    setTimeout(() => {
-      mainImg.src = imgSrc;
-      mainImg.style.opacity = '1';
-    }, 150);
-  }
-
-  document.querySelectorAll('.modal-thumb-item').forEach(item => item.classList.remove('active'));
-  thumbElem.classList.add('active');
-}
-
-function closeProjectModal() {
-  const modalOverlay = document.getElementById('projectModal');
-  if (modalOverlay) {
-    modalOverlay.classList.remove('active');
-  }
-}
-
-// --- Contact Form Handling (AJAX to Gmail via FormSubmit) ---
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  const statusMsg = document.getElementById('formStatus');
-
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const origText = btn.innerHTML;
-
-      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${currentLang === 'vi' ? 'Đang gửi...' : 'Sending...'}`;
-      btn.disabled = true;
-
-      const formData = new FormData(form);
-      const dataObj = Object.fromEntries(formData);
-
-      // Check if running on local file system (file://)
-      if (window.location.protocol === 'file:') {
-        setTimeout(() => {
-          btn.innerHTML = origText;
-          btn.disabled = false;
-          statusMsg.style.display = 'block';
-          statusMsg.style.background = 'rgba(234, 179, 8, 0.15)';
-          statusMsg.style.borderColor = '#eab308';
-          statusMsg.style.color = '#eab308';
-
-          const isVi = currentLang === 'vi';
-          statusMsg.innerHTML = isVi
-            ? '<strong>Lưu ý:</strong> Khi xem file cục bộ trên máy (file://), dịch vụ mail tự động bị chặn bảo mật. Tính năng gửi mail sẽ <strong>tự động kích hoạt 100% khi bạn deploy trang web lên Vercel</strong>! Mở ứng dụng Email của bạn để gửi ngay...'
-            : '<strong>Note:</strong> Browsing as a local file (file://) blocks direct API mail delivery. Email forwarding will <strong>work automatically once deployed to Vercel</strong>! Opening your email client...';
-
-          // Open mailto fallback for local testing
-          const subject = encodeURIComponent(dataObj._subject || 'Liên hệ từ Portfolio');
-          const body = encodeURIComponent(`Họ tên: ${dataObj.name}\nEmail: ${dataObj.email}\n\nNội dung:\n${dataObj.message}`);
-          window.location.href = `mailto:dangkhoa18052004qni@gmail.com?subject=${subject}&body=${body}`;
-
-          form.reset();
-        }, 1000);
-        return;
-      }
-
-      // Online Web Server / Vercel Environment Submissions
-      fetch('https://formsubmit.co/ajax/dangkhoa18052004qni@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(dataObj)
-      })
-        .then(response => response.json())
-        .then(data => {
-          btn.innerHTML = origText;
-          btn.disabled = false;
-          statusMsg.style.display = 'block';
-          statusMsg.style.background = 'rgba(16, 185, 129, 0.15)';
-          statusMsg.style.borderColor = '#10b981';
-          statusMsg.style.color = '#10b981';
-          statusMsg.textContent = translations[currentLang].form_success;
-          form.reset();
-
-          setTimeout(() => {
-            statusMsg.style.display = 'none';
-          }, 6000);
-        })
-        .catch(error => {
-          statusMsg.textContent = currentLang === 'vi' ? 'Có lỗi xảy ra, vui lòng thử lại sau.' : 'An error occurred, please try again.';
-        });
-    });
-  }
-}
-
-// ==========================================================================
-// MODERN ANIMATION & INTERACTIVITY MODULES (60FPS ACCELERATED)
-// ==========================================================================
-
-// --- 1. Scroll Progress Bar ---
-function initScrollProgress() {
-  const progressBar = document.getElementById('scrollProgress');
-  if (!progressBar) return;
-
-  window.addEventListener('scroll', () => {
-    const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (totalScroll <= 0) return;
-    const progress = (window.scrollY / totalScroll) * 100;
-    progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  dialog.querySelectorAll('.pd-thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => showShot(data, Number(thumb.dataset.shot)));
   });
 }
 
-// --- 2. Scroll Reveal Animations (Intersection Observer) ---
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal');
-  if (!revealElements.length) return;
-
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -60px 0px',
-    threshold: 0.15
-  };
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
-    });
-  }, observerOptions);
-
-  revealElements.forEach(elem => revealObserver.observe(elem));
+function showShot(data, idx) {
+  const item = data.gallery[idx];
+  const img = document.getElementById('pd-main-img');
+  if (!item || !img) return;
+  const src = imageSources(item);
+  img.src = src.small;
+  img.srcset = src.srcset;
+  img.width = item.w;
+  img.height = item.h;
+  img.alt = item[currentLang];
+  document.getElementById('pd-caption').textContent = item[currentLang];
+  document.querySelectorAll('.pd-thumb').forEach(thumb => {
+    if (Number(thumb.dataset.shot) === idx) thumb.setAttribute('aria-current', 'true');
+    else thumb.removeAttribute('aria-current');
+  });
 }
 
-// --- 3. Dynamic Typing Effect (Bilingual) ---
-const typingWords = {
-  vi: [
-    "Thực Tập Sinh Phát Triển Phần Mềm",
-    "Lập Trình Viên Full-Stack & Backend",
-    "Phát Triển RESTful API & PostgreSQL",
-    "Phát Triển Python Flask & ReactJS"
-  ],
-  en: [
-    "Software Engineering Intern",
-    "Full-Stack & Backend Developer",
-    "RESTful API & PostgreSQL Developer",
-    "Python Flask & ReactJS Engineer"
-  ]
+// --- Copy to Clipboard + Toast ---
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(`${t('copied')}: ${text}`);
+  } catch (err) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    showToast(ok ? `${t('copied')}: ${text}` : t('copy_failed'));
+  }
+}
+
+function initCopyButtons() {
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy));
+  });
+}
+
+// --- Contact Form (FormSubmit AJAX) ---
+const contactForm = document.getElementById('contactForm');
+let formState = null; // { state: 'success' | 'error' | 'info', key, mailto? }
+
+const fieldRules = {
+  name: input => (input.value.trim() ? '' : 'err_name'),
+  email: input => {
+    if (!input.value.trim()) return 'err_email';
+    return input.validity.typeMismatch ? 'err_email_invalid' : '';
+  },
+  _subject: input => (input.value.trim() ? '' : 'err_subject'),
+  message: input => {
+    const length = input.value.trim().length;
+    if (!length) return 'err_message';
+    return length < 10 ? 'err_message_short' : '';
+  }
 };
 
-let typingWordIdx = 0;
-let typingCharIdx = 0;
-let isDeleting = false;
-let typingTimeout = null;
-
-function initTypingEffect() {
-  const targetElem = document.getElementById('typingRole');
-  if (!targetElem) return;
-
-  clearTimeout(typingTimeout);
-  typeLoop();
-}
-
-function typeLoop() {
-  const targetElem = document.getElementById('typingRole');
-  if (!targetElem) return;
-
-  const words = typingWords[currentLang] || typingWords['vi'];
-  const currentWord = words[typingWordIdx % words.length];
-
-  if (isDeleting) {
-    typingCharIdx--;
-    targetElem.textContent = currentWord.substring(0, typingCharIdx);
+function setFieldError(input, key) {
+  const error = document.getElementById(`${input.id}-error`);
+  input.dataset.errorKey = key || '';
+  if (key) {
+    input.setAttribute('aria-invalid', 'true');
+    error.textContent = t(key);
+    error.hidden = false;
   } else {
-    typingCharIdx++;
-    targetElem.textContent = currentWord.substring(0, typingCharIdx);
+    input.removeAttribute('aria-invalid');
+    error.textContent = '';
+    error.hidden = true;
+  }
+}
+
+function validateField(input) {
+  const rule = fieldRules[input.name];
+  const key = rule ? rule(input) : '';
+  setFieldError(input, key);
+  return !key;
+}
+
+function setFormState(state, key, extra) {
+  formState = state ? Object.assign({ state, key }, extra || {}) : null;
+  renderFormStatus();
+}
+
+function renderFormStatus() {
+  if (!contactForm) return;
+  const status = document.getElementById('formStatus');
+
+  // Keep visible field errors in the current language
+  contactForm.querySelectorAll('[data-error-key]').forEach(input => {
+    if (input.dataset.errorKey) setFieldError(input, input.dataset.errorKey);
+  });
+
+  if (!formState) {
+    status.hidden = true;
+    status.textContent = '';
+    status.removeAttribute('data-state');
+    return;
   }
 
-  let delay = isDeleting ? 40 : 80;
-
-  if (!isDeleting && typingCharIdx === currentWord.length) {
-    delay = 2000;
-    isDeleting = true;
-  } else if (isDeleting && typingCharIdx === 0) {
-    isDeleting = false;
-    typingWordIdx++;
-    delay = 500;
-  }
-
-  typingTimeout = setTimeout(typeLoop, delay);
-}
-
-// --- 4. Interactive Particle Canvas Background ---
-function initParticleCanvas() {
-  const canvas = document.getElementById('heroCanvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let width, height;
-  let particles = [];
-  let mouse = { x: null, y: null, radius: 120 };
-
-  function resize() {
-    width = canvas.width = canvas.parentElement.offsetWidth;
-    height = canvas.height = canvas.parentElement.offsetHeight;
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-
-  window.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.8;
-      this.vy = (Math.random() - 0.5) * 0.8;
-      this.radius = Math.random() * 2 + 1;
-      this.color = Math.random() > 0.5 ? '#00f2fe' : '#7f53ac';
-    }
-
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
-
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          this.x -= (dx / dist) * force * 3;
-          this.y -= (dy / dist) * force * 3;
-        }
-      }
-    }
-
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = this.color;
-      ctx.globalAlpha = 0.4;
-      ctx.fill();
-    }
-  }
-
-  const count = Math.min(60, Math.floor((width * height) / 15000));
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = '#00f2fe';
-          ctx.globalAlpha = (1 - dist / 130) * 0.15;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-
-    if (mouse.x !== null && mouse.y !== null) {
-      particles.forEach(p => {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius + 30) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = '#00f2fe';
-          ctx.globalAlpha = (1 - dist / (mouse.radius + 30)) * 0.45;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-      });
-    }
-
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-}
-
-// --- 5. Animated Stats Counter ---
-function initStatsCounter() {
-  const statNumbers = document.querySelectorAll('.stat-count');
-  if (!statNumbers.length) return;
-
-  let animated = false;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !animated) {
-        animated = true;
-        statNumbers.forEach(stat => {
-          const target = parseInt(stat.getAttribute('data-target'), 10);
-          if (isNaN(target)) return;
-
-          let count = 0;
-          const duration = 1500;
-          const stepTime = 20;
-          const increment = Math.max(1, Math.ceil(target / (duration / stepTime)));
-
-          const timer = setInterval(() => {
-            count += increment;
-            if (count >= target) {
-              stat.textContent = target;
-              clearInterval(timer);
-            } else {
-              stat.textContent = count;
-            }
-          }, stepTime);
-        });
-      }
-    });
-  }, { threshold: 0.5 });
-
-  const statsSection = document.querySelector('.about-stats');
-  if (statsSection) observer.observe(statsSection);
-}
-
-// --- 6. 3D Tilt Card Effect ---
-function init3DTilt() {
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
-
-  const tiltCards = document.querySelectorAll('.tilt-card');
-
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -8;
-      const rotateY = ((x - centerX) / centerX) * 8;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-      card.style.boxShadow = `0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 242, 254, 0.25)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      card.style.boxShadow = '';
-    });
-  });
-}
-
-// --- 7. Custom Glowing Pointer Cursor ---
-function initCustomCursor() {
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 992) return;
-
-  const dot = document.getElementById('cursorDot');
-  const ring = document.getElementById('cursorRing');
-  if (!dot || !ring) return;
-
-  let mouseX = -100, mouseY = -100;
-  let ringX = -100, ringY = -100;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
-  });
-
-  function renderRing() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-    requestAnimationFrame(renderRing);
-  }
-  renderRing();
-
-  const interactiveElems = document.querySelectorAll('a, button, .project-card, .skill-category-card, .social-link, .stat-item');
-  interactiveElems.forEach(elem => {
-    elem.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    elem.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-  });
-}
-
-// --- 8. Card Spotlight Tracking Glow ---
-function initCardSpotlight() {
-  const spotlightCards = document.querySelectorAll('.spotlight-card');
-
-  spotlightCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-  });
-}
-
-// --- 9. Skill Progress Fill Animation ---
-function initSkillProgress() {
-  const progressFills = document.querySelectorAll('.skill-progress-fill');
-  if (!progressFills.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const fill = entry.target;
-        const targetWidth = fill.getAttribute('data-progress');
-        if (targetWidth) {
-          fill.style.width = targetWidth;
-        }
-      }
-    });
-  }, { threshold: 0.3 });
-
-  progressFills.forEach(fill => observer.observe(fill));
-}
-
-// --- 10. Project Hover Image Slideshow ---
-function initProjectHoverSlideshow() {
-  const projectCards = document.querySelectorAll('.project-card');
-
-  const extraImages = {
-    p1: ['./assets/project-laptop.png', './assets/Laptop2026-07-30 171949 (2).png', './assets/Laptop2026-07-30 171949 (4).png'],
-    p2: ['./assets/project-spa.png', './assets/Spa2026-07-30 172033 (1).png', './assets/Spa2026-07-30 172033 (11).png'],
-    p3: ['./assets/project-medical.png']
-  };
-
-  projectCards.forEach((card, idx) => {
-    const projKey = `p${idx + 1}`;
-    const imgs = extraImages[projKey];
-    if (!imgs || imgs.length <= 1) return;
-
-    const imgWrapper = card.querySelector('.project-img-wrapper');
-    const mainImg = card.querySelector('.project-img');
-    if (!imgWrapper || !mainImg) return;
-
-    let hoverInterval = null;
-    let imgIdx = 0;
-
-    card.addEventListener('mouseenter', () => {
-      hoverInterval = setInterval(() => {
-        imgIdx = (imgIdx + 1) % imgs.length;
-        mainImg.style.opacity = '0.7';
-        setTimeout(() => {
-          mainImg.src = imgs[imgIdx];
-          mainImg.style.opacity = '1';
-        }, 150);
-      }, 1400);
-    });
-
-    card.addEventListener('mouseleave', () => {
-      clearInterval(hoverInterval);
-      imgIdx = 0;
-      mainImg.src = imgs[0];
-      mainImg.style.opacity = '1';
-    });
-  });
-}
-
-// --- 11. Floating Back-To-Top Button with Radial Progress ---
-function initBackToTop() {
-  const btn = document.getElementById('backToTopBtn');
-  const circle = document.getElementById('backToTopCircle');
-  if (!btn || !circle) return;
-
-  const circumference = 2 * Math.PI * 22;
-  circle.style.strokeDasharray = `${circumference}`;
-
-  window.addEventListener('scroll', () => {
-    const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollCurrent = window.scrollY;
-
-    if (scrollCurrent > 300) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-
-    if (scrollTotal > 0) {
-      const scrollPercent = scrollCurrent / scrollTotal;
-      const drawLength = circumference * (1 - scrollPercent);
-      circle.style.strokeDashoffset = `${drawLength}`;
-    }
-  });
-}
-
-// --- 12. Real-time Dynamic Time Greeting ---
-function initTimeGreeting() {
-  const greetingPill = document.getElementById('timeGreetingPill');
-  if (!greetingPill) return;
-
-  const hour = new Date().getHours();
-  let textVi = '';
-  let textEn = '';
-
-  if (hour >= 5 && hour < 12) {
-    textVi = '🌅 Chào buổi sáng';
-    textEn = '🌅 Good Morning';
-  } else if (hour >= 12 && hour < 18) {
-    textVi = '☀️ Chào buổi chiều';
-    textEn = '☀️ Good Afternoon';
+  status.hidden = false;
+  status.dataset.state = formState.state;
+  const emailLink = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+  if (formState.key === 'form_error') {
+    status.innerHTML = `${escapeHtml(t('form_error'))} ${emailLink}.`;
+  } else if (formState.key === 'form_local') {
+    status.innerHTML = `${escapeHtml(t('form_local'))} <a href="${escapeHtml(formState.mailto)}">${escapeHtml(t('form_local_link'))}</a>.`;
   } else {
-    textVi = '🌙 Chào buổi tối';
-    textEn = '🌙 Good Evening';
+    status.textContent = t(formState.key);
   }
-
-  greetingPill.textContent = currentLang === 'vi' ? textVi : textEn;
 }
 
-// --- 13. Interactive Magnetic Button Effect ---
-function initMagneticButtons() {
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 992) return;
+function setBusy(busy) {
+  const btn = document.getElementById('formSubmit');
+  const label = btn.querySelector('.btn-label');
+  btn.disabled = busy;
+  btn.setAttribute('aria-busy', String(busy));
+  label.setAttribute('data-i18n', busy ? 'sending' : 'btn_send');
+  label.textContent = t(busy ? 'sending' : 'btn_send');
+}
 
-  const magElements = document.querySelectorAll('.btn, .btn-project, .btn-cv-header, .social-link, .cmd-k-trigger, .sound-toggle, .cli-trigger-btn');
+function initContactForm() {
+  if (!contactForm) return;
+  const inputs = Array.from(contactForm.querySelectorAll('input[name]:not([type="hidden"]):not([name="_honey"]), textarea'));
 
-  magElements.forEach(elem => {
-    elem.addEventListener('mousemove', (e) => {
-      const rect = elem.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      elem.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+  inputs.forEach(input => {
+    input.addEventListener('blur', () => {
+      if (input.value.trim() || input.dataset.errorKey) validateField(input);
     });
-
-    elem.addEventListener('mouseleave', () => {
-      elem.style.transform = 'translate(0px, 0px)';
-    });
-  });
-}
-
-// --- 14. Synthesized Web Audio UI Sound FX ---
-let audioCtx = null;
-let soundEnabled = localStorage.getItem('portfolio_sound') === 'on';
-
-function initAudioFX() {
-  const soundBtn = document.getElementById('soundToggle');
-  if (!soundBtn) return;
-
-  updateSoundIcon();
-
-  soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem('portfolio_sound', soundEnabled ? 'on' : 'off');
-    updateSoundIcon();
-    if (soundEnabled) playSound('click');
-  });
-
-  document.querySelectorAll('a, button, .project-card, .skill-tag, .nav-link, .filter-btn').forEach(elem => {
-    elem.addEventListener('mouseenter', () => playSound('hover'));
-    elem.addEventListener('click', () => playSound('click'));
-  });
-}
-
-function updateSoundIcon() {
-  const soundBtn = document.getElementById('soundToggle');
-  if (!soundBtn) return;
-  const icon = soundBtn.querySelector('i');
-  if (soundEnabled) {
-    soundBtn.classList.add('active-sound');
-    if (icon) icon.className = 'fas fa-volume-up';
-    soundBtn.title = currentLang === 'vi' ? 'Đã bật âm thanh' : 'Sound Enabled';
-  } else {
-    soundBtn.classList.remove('active-sound');
-    if (icon) icon.className = 'fas fa-volume-mute';
-    soundBtn.title = currentLang === 'vi' ? 'Bật/Tắt âm thanh' : 'Sound Muted';
-  }
-}
-
-function playSound(type) {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    const now = audioCtx.currentTime;
-
-    if (type === 'hover') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.exponentialRampToValueAtTime(580, now + 0.04);
-      gain.gain.setValueAtTime(0.015, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-      osc.start(now);
-      osc.stop(now + 0.04);
-    } else if (type === 'click') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(750, now);
-      osc.frequency.exponentialRampToValueAtTime(280, now + 0.07);
-      gain.gain.setValueAtTime(0.04, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-      osc.start(now);
-      osc.stop(now + 0.07);
-    } else if (type === 'open') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-      gain.gain.setValueAtTime(0.03, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } else if (type === 'success') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.15);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    }
-  } catch (e) {
-  }
-}
-
-// --- 15. Command Palette (Ctrl + K / Cmd + K) ---
-let cmdSelectedIdx = 0;
-let cmdItemsList = [];
-
-function initCommandPalette() {
-  const triggerBtn = document.getElementById('cmdKTrigger');
-  const overlay = document.getElementById('cmdOverlay');
-  const input = document.getElementById('cmdInput');
-  const resultsContainer = document.getElementById('cmdResults');
-
-  if (!overlay || !input) return;
-
-  if (triggerBtn) {
-    triggerBtn.addEventListener('click', openCmdPalette);
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (overlay.classList.contains('active')) {
-        closeCmdPalette();
-      } else {
-        openCmdPalette();
-      }
-    } else if (e.key === 'Escape' && overlay.classList.contains('active')) {
-      closeCmdPalette();
-    }
-  });
-
-  input.addEventListener('input', () => {
-    renderCmdResults(input.value.trim().toLowerCase());
-  });
-
-  input.addEventListener('keydown', (e) => {
-    const items = resultsContainer.querySelectorAll('.cmd-item');
-    if (!items.length) return;
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      cmdSelectedIdx = (cmdSelectedIdx + 1) % items.length;
-      updateCmdSelection(items);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      cmdSelectedIdx = (cmdSelectedIdx - 1 + items.length) % items.length;
-      updateCmdSelection(items);
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (items[cmdSelectedIdx]) {
-        items[cmdSelectedIdx].click();
-      }
-    }
-  });
-}
-
-function openCmdPalette() {
-  const overlay = document.getElementById('cmdOverlay');
-  const input = document.getElementById('cmdInput');
-  if (!overlay || !input) return;
-
-  overlay.classList.add('active');
-  input.value = '';
-  cmdSelectedIdx = 0;
-  renderCmdResults('');
-  setTimeout(() => input.focus(), 50);
-}
-
-function closeCmdPalette() {
-  const overlay = document.getElementById('cmdOverlay');
-  if (overlay) overlay.classList.remove('active');
-}
-
-// --- CV Selector Modal Logic & Visual Effects ---
-function openCVModal() {
-  const overlay = document.getElementById('cvModalOverlay');
-  if (!overlay) return;
-  overlay.classList.add('active');
-  if (typeof playSound === 'function') playSound('open');
-  initCVCardSpotlight();
-}
-
-function closeCVModal() {
-  const overlay = document.getElementById('cvModalOverlay');
-  if (overlay) overlay.classList.remove('active');
-}
-
-function initCVCardSpotlight() {
-  const cards = document.querySelectorAll('.cv-card, .project-card, .cert-card, .skill-category-card, .about-card, .timeline-card');
-  cards.forEach(card => {
-    if (card.dataset.spotlightInit) return;
-    card.dataset.spotlightInit = "true";
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
+    input.addEventListener('input', () => {
+      if (input.dataset.errorKey) validateField(input);
     });
   });
 
-  const actionBtns = document.querySelectorAll('.btn-cv-action, .btn-cv-header, .btn-copy, .btn-primary, .btn-secondary, .social-link, .filter-btn');
-  actionBtns.forEach(btn => {
-    if (btn.dataset.burstInit) return;
-    btn.dataset.burstInit = "true";
-    btn.addEventListener('click', (e) => {
-      triggerParticleBurst(e);
-      if (typeof playSound === 'function') playSound('click');
-    });
-  });
-}
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (contactForm.querySelector('[name="_honey"]').value) return;
 
-function triggerParticleBurst(e) {
-  const x = e.clientX || window.innerWidth / 2;
-  const y = e.clientY || window.innerHeight / 2;
-  const particleCount = 18;
-  const colors = ['#00f2fe', '#4facfe', '#10b981', '#ffffff', '#7f53ac'];
-
-  for (let i = 0; i < particleCount; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'tech-particle';
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const size = Math.random() * 6 + 4;
-
-    const angle = Math.random() * Math.PI * 2;
-    const distance = Math.random() * 70 + 20;
-    const tx = Math.cos(angle) * distance;
-    const ty = Math.sin(angle) * distance;
-
-    particle.style.left = `${x}px`;
-    particle.style.top = `${y}px`;
-    particle.style.width = `${size}px`;
-    particle.style.height = `${size}px`;
-    particle.style.background = color;
-    particle.style.boxShadow = `0 0 10px ${color}`;
-    particle.style.setProperty('--tx', `${tx}px`);
-    particle.style.setProperty('--ty', `${ty}px`);
-
-    document.body.appendChild(particle);
-
-    setTimeout(() => {
-      particle.remove();
-    }, 850);
-  }
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeCVModal();
-  }
-});
-
-function getCmdData() {
-  const isVi = currentLang === 'vi';
-  return [
-    {
-      group: isVi ? 'Điều Hướng Trực Tiếp' : 'Navigation',
-      items: [
-        { icon: 'fa-user', title: isVi ? 'Giới Thiệu Bản Thân (#about)' : 'About Me (#about)', action: () => scrollToSection('#about') },
-        { icon: 'fa-code', title: isVi ? 'Kỹ Năng & Công Nghệ (#skills)' : 'Skills & Tech (#skills)', action: () => scrollToSection('#skills') },
-        { icon: 'fa-laptop-code', title: isVi ? 'Dự Án Nổi Bật (#projects)' : 'Featured Projects (#projects)', action: () => scrollToSection('#projects') },
-        { icon: 'fa-briefcase', title: isVi ? 'Kinh Nghiệm & Học Vấn (#experience)' : 'Experience & Education (#experience)', action: () => scrollToSection('#experience') },
-        { icon: 'fa-award', title: isVi ? 'Bằng Cấp & Chứng Chỉ (#certifications)' : 'Certifications (#certifications)', action: () => scrollToSection('#certifications') },
-        { icon: 'fa-envelope', title: isVi ? 'Liên Hệ Trực Tiếp (#contact)' : 'Contact Me (#contact)', action: () => scrollToSection('#contact') }
-      ]
-    },
-    {
-      group: isVi ? 'Dự Án Thực Chiến' : 'Projects',
-      items: [
-        { icon: 'fa-brain', title: 'AI Laptop Recommendation System', action: () => { closeCmdPalette(); openProjectModal('p1'); } },
-        { icon: 'fa-spa', title: 'SPA Management System (binspa.id.vn)', action: () => { closeCmdPalette(); openProjectModal('p2'); } },
-        { icon: 'fa-hospital-user', title: 'Medical Appointment Booking System (DLKB)', action: () => { closeCmdPalette(); openProjectModal('p3'); } }
-      ]
-    },
-    {
-      group: isVi ? 'Hành Động Nhanh' : 'Quick Actions',
-      items: [
-        { icon: 'fa-terminal', title: isVi ? 'Mở Developer CLI Terminal' : 'Open Developer CLI Terminal', action: () => { closeCmdPalette(); openCLITerminal(); } },
-        { icon: 'fa-file-pdf', title: isVi ? 'Tải / Xem CV (Tiếng Việt & English)' : 'Download / View CV (VI & EN)', action: () => { closeCmdPalette(); openCVModal(); } },
-        { icon: 'fa-flag', title: isVi ? 'Mở CV Tiếng Việt (PDF)' : 'Open Vietnamese Resume (PDF)', action: () => { window.open('./CV_DANGVANKHOA_VI.pdf', '_blank'); closeCmdPalette(); } },
-        { icon: 'fa-globe-americas', title: isVi ? 'Mở English Resume (PDF)' : 'Open English Resume (PDF)', action: () => { window.open('./CV_DANG_VAN_KHOA_EN.pdf', '_blank'); closeCmdPalette(); } },
-        { icon: 'fa-globe', title: isVi ? 'Chuyển sang Tiếng Anh (English)' : 'Switch Language to English', action: () => { setLanguage('en'); closeCmdPalette(); } },
-        { icon: 'fa-globe-asia', title: isVi ? 'Chuyển sang Tiếng Việt (Vietnamese)' : 'Switch Language to Vietnamese', action: () => { setLanguage('vi'); closeCmdPalette(); } },
-        { icon: 'fa-adjust', title: isVi ? 'Bật/Tắt Giao Diện Dark/Light' : 'Toggle Dark/Light Theme', action: () => { document.getElementById('themeToggle').click(); closeCmdPalette(); } }
-      ]
-    }
-  ];
-}
-
-function scrollToSection(selector) {
-  closeCmdPalette();
-  const target = document.querySelector(selector);
-  if (target) {
-    target.scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
-function renderCmdResults(query) {
-  const container = document.getElementById('cmdResults');
-  if (!container) return;
-
-  const data = getCmdData();
-  let html = '';
-  let globalItemIdx = 0;
-  cmdItemsList = [];
-
-  data.forEach(group => {
-    const filteredItems = group.items.filter(item => item.title.toLowerCase().includes(query));
-    if (filteredItems.length > 0) {
-      html += `<div class="cmd-group-title">${group.group}</div>`;
-      filteredItems.forEach(item => {
-        const itemIdx = globalItemIdx++;
-        cmdItemsList.push(item);
-        const isSelected = itemIdx === cmdSelectedIdx;
-        html += `
-          <div class="cmd-item ${isSelected ? 'selected' : ''}" data-idx="${itemIdx}">
-            <div class="cmd-item-left">
-              <div class="cmd-item-icon"><i class="fas ${item.icon}"></i></div>
-              <span>${item.title}</span>
-            </div>
-            <span class="cmd-item-badge">↵ Chọn</span>
-          </div>
-        `;
-      });
-    }
-  });
-
-  if (globalItemIdx === 0) {
-    html = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
-      <i class="fas fa-search-minus" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: var(--text-dim);"></i>
-      Không tìm thấy kết quả phù hợp cho "${query}"
-    </div>`;
-  }
-
-  container.innerHTML = html;
-
-  container.querySelectorAll('.cmd-item').forEach(elem => {
-    elem.addEventListener('click', () => {
-      const idx = parseInt(elem.getAttribute('data-idx'), 10);
-      if (cmdItemsList[idx] && cmdItemsList[idx].action) {
-        cmdItemsList[idx].action();
-      }
-    });
-  });
-}
-
-function updateCmdSelection(items) {
-  items.forEach((item, idx) => {
-    if (idx === cmdSelectedIdx) {
-      item.classList.add('selected');
-      item.scrollIntoView({ block: 'nearest' });
-    } else {
-      item.classList.remove('selected');
-    }
-  });
-}
-
-// --- 16. Skill-to-Project Interactive Highlighting ---
-function initSkillHighlighting() {
-  const skillTags = document.querySelectorAll('.skill-tag');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  skillTags.forEach(tag => {
-    const text = tag.textContent.toLowerCase().trim();
-
-    tag.addEventListener('mouseenter', () => {
-      projectCards.forEach(card => {
-        const skillsAttr = card.getAttribute('data-skills') || '';
-        if (checkSkillMatch(text, skillsAttr)) {
-          card.classList.add('project-highlight');
-          card.classList.remove('project-dimmed');
-        } else {
-          card.classList.add('project-dimmed');
-          card.classList.remove('project-highlight');
-        }
-      });
-    });
-
-    tag.addEventListener('mouseleave', () => {
-      projectCards.forEach(card => {
-        card.classList.remove('project-highlight', 'project-dimmed');
-      });
-    });
-  });
-}
-
-function checkSkillMatch(skillText, cardSkills) {
-  if (skillText.includes('python') && cardSkills.includes('python')) return true;
-  if (skillText.includes('flask') && cardSkills.includes('flask')) return true;
-  if (skillText.includes('react') && cardSkills.includes('reactjs')) return true;
-  if (skillText.includes('postgres') && cardSkills.includes('postgresql')) return true;
-  if (skillText.includes('flutter') && cardSkills.includes('flutter')) return true;
-  if ((skillText.includes('js') || skillText.includes('javascript')) && cardSkills.includes('javascript')) return true;
-  if (skillText.includes('dart') && cardSkills.includes('dart')) return true;
-  return false;
-}
-
-// ==========================================================================
-// PHASE 4 MODULES (DEVELOPER CLI TERMINAL ENGINE)
-// ==========================================================================
-let cliHistory = [];
-let cliHistoryIdx = -1;
-
-function initCLITerminal() {
-  const triggerBtn = document.getElementById('cliToggleBtn');
-  const overlay = document.getElementById('cliOverlay');
-  const input = document.getElementById('cliInput');
-
-  if (!overlay || !input) return;
-
-  if (triggerBtn) {
-    triggerBtn.addEventListener('click', openCLITerminal);
-  }
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const cmd = input.value.trim();
-      if (cmd) {
-        cliHistory.push(cmd);
-        cliHistoryIdx = cliHistory.length;
-        handleCLICommand(cmd);
-        input.value = '';
-      }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (cliHistory.length && cliHistoryIdx > 0) {
-        cliHistoryIdx--;
-        input.value = cliHistory[cliHistoryIdx];
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (cliHistory.length && cliHistoryIdx < cliHistory.length - 1) {
-        cliHistoryIdx++;
-        input.value = cliHistory[cliHistoryIdx];
-      } else {
-        cliHistoryIdx = cliHistory.length;
-        input.value = '';
-      }
-    } else if (e.key === 'Escape') {
-      closeCLITerminal();
-    }
-  });
-}
-
-function openCLITerminal() {
-  const overlay = document.getElementById('cliOverlay');
-  const input = document.getElementById('cliInput');
-  if (!overlay || !input) return;
-
-  overlay.classList.add('active');
-  setTimeout(() => input.focus(), 50);
-}
-
-function closeCLITerminal() {
-  const overlay = document.getElementById('cliOverlay');
-  if (overlay) overlay.classList.remove('active');
-}
-
-function handleCLICommand(rawCmd) {
-  const logContainer = document.getElementById('cliOutputLog');
-  const cliBody = document.getElementById('cliBody');
-  if (!logContainer) return;
-
-  const cmd = rawCmd.toLowerCase().trim();
-  const entry = document.createElement('div');
-  entry.className = 'cli-log-entry';
-
-  let outputHtml = '';
-
-  switch (cmd) {
-    case 'help':
-      outputHtml = `
-<div class="cli-log-warning">Các câu lệnh Developer CLI khả dụng:</div>
-• <span class="cli-cmd-highlight">about</span>      : Hiển thị thông tin cá nhân của Đặng Văn Khoa
-• <span class="cli-cmd-highlight">skills</span>     : Danh sách ngôn ngữ & công nghệ chuyên môn
-• <span class="cli-cmd-highlight">projects</span>   : Các dự án thực chiến nổi bật (AHP, SPA, DLKB)
-• <span class="cli-cmd-highlight">contact</span>    : Thông tin liên hệ, Email, SĐT, GitHub
-• <span class="cli-cmd-highlight">cv</span>         : Tùy chọn xem & tải CV (Tiếng Việt / English)
-• <span class="cli-cmd-highlight">cv vi</span>      : Mở trực tiếp bản CV Tiếng Việt
-• <span class="cli-cmd-highlight">cv en</span>      : Mở trực tiếp bản English Resume
-• <span class="cli-cmd-highlight">matrix</span>     : Bật/Tắt giao diện Hacker Matrix Mode
-• <span class="cli-cmd-highlight">theme</span>      : Chuyển đổi giữa Dark / Light theme
-• <span class="cli-cmd-highlight">sudo hire-me</span>: Gửi yêu cầu tuyển dụng đặc biệt
-• <span class="cli-cmd-highlight">clear</span>      : Xóa lịch sử màn hình terminal
-• <span class="cli-cmd-highlight">exit</span>       : Đóng cửa sổ terminal
-`;
-      break;
-
-    case 'about':
-      outputHtml = `
-<div class="cli-log-success">👤 ĐẶNG VĂN KHOA - Software Engineering Intern</div>
-- Sinh viên năm 4 ngành Kỹ thuật Phần mềm (HCMUNRE, dự kiến tốt nghiệp 04/2027)
-- Định hướng: Full-Stack & Backend Developer (Python Flask, PostgreSQL, ReactJS, Flutter)
-- Đã hoàn thành thực tập Software Testing tại Automation Land (04/2026 - 06/2026).
-`;
-      break;
-
-    case 'skills':
-      outputHtml = `
-<div class="cli-log-success">🛠️ TECH STACK & SKILLS OVERVIEW</div>
-• Ngôn ngữ   : Python (Advanced), JavaScript (ES6+), Java, Dart, SQL
-• Backend    : Python Flask, RESTful APIs, JWT Auth, Bcrypt, Flask-SQLAlchemy
-• Databases  : PostgreSQL, SQL Server, MongoDB
-• Frontend   : ReactJS (Vite), HTML5, CSS3, Tailwind CSS, Flutter (Mobile)
-• Tools & QA : Git/GitHub, Postman, VS Code, Software Test Case Design
-`;
-      break;
-
-    case 'projects':
-      outputHtml = `
-<div class="cli-log-success">🚀 DỰ ÁN THỰC CHIẾN NỔI BẬT</div>
-1. [AI Laptop Recommender] : Flask + ReactJS + PostgreSQL + AHP Algorithm
-   └─ Demo: https://analytic-hierarchy-process-one.vercel.app
-2. [SPA Management Web]   : Flask + JS ES6 + PostgreSQL + MoMo Payment
-   └─ Demo: https://binspa.id.vn
-3. [Medical Booking DLKB] : Flutter + Flask RESTful API + PostgreSQL
-   └─ GitHub: https://github.com/dangkhoa18052004/DLKB.git
-`;
-      break;
-
-    case 'contact':
-      outputHtml = `
-<div class="cli-log-success">📫 KẾT NỐI VỚI ĐẶNG VĂN KHOA</div>
-• Email   : dangkhoa18052004qni@gmail.com
-• Phone   : 0387 829 152
-• GitHub  : https://github.com/dangkhoa18052004
-• Vị Trí  : TP. Hồ Chí Minh, Việt Nam
-`;
-      break;
-
-    case 'cv':
-    case 'cv vi':
-    case 'cv en':
-      if (cmd === 'cv vi') {
-        window.open('./CV_DANGVANKHOA_VI.pdf', '_blank');
-        outputHtml = `<div class="cli-log-success">📄 Đã mở file CV Tiếng Việt (CV_DANGVANKHOA_VI.pdf) thành công!</div>`;
-      } else if (cmd === 'cv en') {
-        window.open('./CV_DANG_VAN_KHOA_EN.pdf', '_blank');
-        outputHtml = `<div class="cli-log-success">📄 Đã mở file English Resume (CV_DANG_VAN_KHOA_EN.pdf) thành công!</div>`;
-      } else {
-        openCVModal();
-        outputHtml = `
-<div class="cli-log-success">📄 Đã mở cửa sổ lựa chọn CV (Tiếng Việt & English)!</div>
-• <span class="cli-cmd-highlight">cv vi</span> : Mở trực tiếp CV Tiếng Việt
-• <span class="cli-cmd-highlight">cv en</span> : Mở trực tiếp English Resume
-`;
-      }
-      break;
-
-    case 'sudo hire-me':
-      showToast('🎉 Cảm ơn bạn! Đặng Văn Khoa rất sẵn sàng tham gia phỏng vấn & làm việc!');
-      if (typeof playSound === 'function') playSound('click');
-      outputHtml = `
-<div class="cli-log-success" style="font-size: 1.05rem; font-weight: bold;">
-🚀 ACCESS GRANTED! CHÚC MỪNG BẠN ĐÃ TUYỂN DỤNG THÀNH CÔNG THỰC TẬP SINH XUẤT SẮC!
-</div>
-Email liên hệ trực tiếp: dangkhoa18052004qni@gmail.com | SĐT: 0387 829 152
-`;
-      break;
-
-    case 'matrix':
-      document.body.classList.toggle('matrix-mode');
-      const isMatrix = document.body.classList.contains('matrix-mode');
-      outputHtml = `<div class="cli-log-success">${isMatrix ? '🟩 Matrix Hacker Mode ACTIVATED!' : '⬜ Matrix Mode DEACTIVATED.'}</div>`;
-      break;
-
-    case 'theme':
-      document.getElementById('themeToggle').click();
-      outputHtml = `<div class="cli-log-success">🌗 Giao diện đã đổi sang chế độ: ${currentTheme.toUpperCase()}</div>`;
-      break;
-
-    case 'clear':
-      logContainer.innerHTML = '';
+    const invalid = inputs.filter(input => !validateField(input));
+    if (invalid.length) {
+      setFormState('error', 'form_fix');
+      invalid[0].focus();
       return;
+    }
 
-    case 'exit':
-    case 'quit':
-      closeCLITerminal();
+    const payload = Object.fromEntries(new FormData(contactForm));
+
+    if (window.location.protocol === 'file:') {
+      const body = `${payload.name} <${payload.email}>\n\n${payload.message}`;
+      const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+      setFormState('info', 'form_local', { mailto });
       return;
+    }
 
-    default:
-      outputHtml = `
-<div class="cli-log-error">bash: command not found: ${rawCmd}</div>
-Gõ <span class="cli-cmd-highlight">help</span> để xem các lệnh hợp lệ.
-`;
-      break;
-  }
+    setFormState(null);
+    setBusy(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
 
-  entry.innerHTML = `
-    <div class="cli-log-command">dangkhoa@portfolio:~$ ${rawCmd}</div>
-    <div class="cli-log-result">${outputHtml}</div>
-  `;
-
-  logContainer.appendChild(entry);
-  if (cliBody) cliBody.scrollTop = cliBody.scrollHeight;
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => ({}));
+      // FormSubmit answers { success: "true" } only when the message was accepted
+      if (!response.ok || String(data.success) !== 'true') throw new Error(data.message || `HTTP ${response.status}`);
+      contactForm.reset();
+      inputs.forEach(input => setFieldError(input, ''));
+      setFormState('success', 'form_success');
+    } catch (err) {
+      console.warn('Contact form failed:', err.message);
+      setFormState('error', 'form_error');
+    } finally {
+      clearTimeout(timeout);
+      setBusy(false);
+    }
+  });
 }
+
+// --- Initialize ---
+initLanguage();
+initTheme();
+initHeader();
+initMobileMenu();
+initDialogs();
+initCopyButtons();
+initContactForm();

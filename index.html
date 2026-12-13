@@ -1,1020 +1,729 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đặng Văn Khoa | Software Engineering Intern - Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặng Văn Khoa — Software Engineering Intern (Backend / Full-stack)</title>
   <meta name="description"
-    content="Portfolio cá nhân của Đặng Văn Khoa - Thực tập sinh Phát triển Phần mềm (Full-Stack & Backend Developer), kinh nghiệm về Python Flask, ReactJS, PostgreSQL, RESTful API và thuật toán AI.">
-  <meta name="keywords"
-    content="Đặng Văn Khoa, Software Engineer Intern, Backend Developer, Full-stack Developer, Flask, ReactJS, PostgreSQL, Python">
+    content="Portfolio của Đặng Văn Khoa — sinh viên năm 4 Kỹ thuật Phần mềm, định hướng Backend / Full-stack. Dự án: quản lý spa đa cơ sở, BinSpa AI phân tích da và tư vấn laptop bằng AHP.">
+  <link rel="canonical" href="https://dangvankhoa-portfolio.vercel.app/">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5E5C'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23FAF8F3' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
 
-  <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
+  <!-- Share preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dangvankhoa-portfolio.vercel.app/">
+  <meta property="og:title" content="Đặng Văn Khoa — Software Engineering Intern (Backend / Full-stack)">
+  <meta property="og:description"
+    content="Quản lý spa đa cơ sở, BinSpa AI phân tích da và tư vấn laptop bằng AHP.">
+  <meta property="og:image" content="https://dangvankhoa-portfolio.vercel.app/assets/img/spa-home-1600.webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Apply saved theme and language before first paint -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme, lang;
+      root.classList.add('js');
+      try {
+        theme = localStorage.getItem('portfolio_theme');
+        lang = localStorage.getItem('portfolio_lang');
+      } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      if (lang !== 'vi' && lang !== 'en') {
+        lang = (navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en';
+      }
+      if (lang !== 'vi') {
+        root.lang = lang;
+        root.classList.add('i18n-pending');
+        setTimeout(function () { root.classList.remove('i18n-pending'); }, 2500);
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4.0">
+  <script src="script_v2.js?v=4.0" defer></script>
 
-  <!-- FontAwesome Icons CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2.6">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Đặng Văn Khoa",
+      "alternateName": "Dang Van Khoa",
+      "jobTitle": "Software Engineering Intern",
+      "url": "https://dangvankhoa-portfolio.vercel.app/",
+      "email": "mailto:dangkhoa18052004qni@gmail.com",
+      "sameAs": ["https://github.com/dangkhoa18052004"],
+      "alumniOf": "Ho Chi Minh City University of Natural Resources and Environment",
+      "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" }
+    }
+  </script>
 </head>
 
 <body>
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" />
+    </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      </symbol>
+  </svg>
 
-  <!-- Custom Glowing Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Bỏ qua đến nội dung chính</a>
 
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" data-i18n-attr="aria-label:home_label"
+        aria-label="Đặng Văn Khoa — về đầu trang">Đặng Văn Khoa</a>
 
-  <!-- ==================== HEADER / NAVIGATION ==================== -->
-  <header class="header">
-    <div class="container">
-      <a href="#hero" class="logo">
-        <span></span>Đặng Văn Khoa<span></span>
-      </a>
+      <!-- Toggle precedes the nav in DOM so Tab moves from it straight into the open menu -->
+      <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false"
+        aria-controls="siteNav" aria-label="Mở menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="#about" class="nav-link active" data-i18n="nav_about">Về Tôi</a>
-        <a href="#skills" class="nav-link" data-i18n="nav_skills">Kỹ Năng</a>
-        <a href="#projects" class="nav-link" data-i18n="nav_projects">Dự Án</a>
-        <a href="#experience" class="nav-link" data-i18n="nav_experience">Kinh Nghiệm</a>
-        <a href="#education" class="nav-link" data-i18n="nav_education" hidden>Học Vấn</a>
-        <a href="#contact" class="nav-link" data-i18n="nav_contact">Liên Hệ</a>
-        <a href="javascript:void(0)" onclick="openCVModal()" class="nav-link mobile-cv-link"><i
-            class="fas fa-file-download"></i> <span data-i18n="btn_download_cv">Tải CV</span></a>
+      <nav class="site-nav" id="siteNav" data-i18n-attr="aria-label:nav_label" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#projects" data-i18n="nav_projects">Dự án</a></li>
+          <li><a href="#about" data-i18n="nav_about">Giới thiệu</a></li>
+          <li><a href="#experience" data-i18n="nav_experience">Kinh nghiệm</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+        </ul>
+
+        <div class="nav-tools">
+          <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang_label" aria-label="Ngôn ngữ">
+            <button type="button" class="lang-btn" data-lang="vi" lang="vi" aria-pressed="true">
+              <span aria-hidden="true">VI</span><span class="visually-hidden">Tiếng Việt</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">
+              <span aria-hidden="true">EN</span><span class="visually-hidden">English</span>
+            </button>
+          </div>
+          <button type="button" class="icon-btn theme-toggle" id="themeToggle"
+            aria-label="Chuyển sang giao diện tối">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+        </div>
       </nav>
 
       <div class="header-actions">
-        <!-- Quick Command Palette Button (Ctrl+K) -->
-        <button class="cmd-k-trigger" id="cmdKTrigger" title="Tìm kiếm & Phím tắt (Ctrl+K)" aria-label="Quick Search">
-          <i class="fas fa-search"></i>
-        </button>
-
-        <!-- Developer CLI Terminal Button -->
-        <button class="cli-trigger-btn" id="cliToggleBtn" title="Mở Developer Terminal (CLI)"
-          aria-label="Developer CLI">
-          <i class="fas fa-terminal"></i>
-          <span>CLI</span>
-        </button>
-
-        <!-- Sound FX Toggle Button -->
-        <button class="sound-toggle" id="soundToggle" title="Bật/Tắt Âm Thanh" aria-label="Toggle Sound Effects">
-          <i class="fas fa-volume-mute"></i>
-        </button>
-
-        <!-- Language Switcher -->
-        <div class="lang-switcher">
-          <button class="lang-btn" data-lang="vi" title="Tiếng Việt">
-            <span>🇻🇳</span> VI
-          </button>
-          <button class="lang-btn active" data-lang="en" title="English">
-            <span>🇬🇧</span> EN
-          </button>
-        </div>
-
-        <!-- Theme Switcher -->
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
-          <i class="fas fa-sun"></i>
-        </button>
-
-        <!-- Download / Select CV Button -->
-        <button type="button" onclick="openCVModal()" class="btn-cv-header" id="headerCvBtn"
-          title="Xem & Tải CV (Tiếng Việt & English)">
-          <i class="fas fa-file-download"></i>
-          <span data-i18n="btn_download_cv">Tải CV</span>
-        </button>
-
-        <!-- Mobile Menu Toggle -->
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
-          <i class="fas fa-bars"></i>
-        </button>
+        <a class="btn btn-outline btn-sm" href="./CV_DANGVANKHOA_VI.pdf" data-open-cv data-cv-link
+          target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>CV</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="hero" class="hero">
-      <canvas id="heroCanvas" class="hero-canvas"></canvas>
-      <div class="hero-background-glow"></div>
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content reveal reveal-left">
-            <div class="hero-badge" id="heroBadge">
-              <span class="time-greeting-pill" id="timeGreetingPill">🌅 Chào buổi sáng</span>
-              <span class="hero-badge-separator">•</span>
-              <i class="fas fa-circle badge-pulse-dot"></i>
-              <span data-i18n="hero_badge">Sẵn sàng nhận vị trí Thực Tập Sinh</span>
-            </div>
+  <main id="main" tabindex="-1">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow" data-i18n="hero_eyebrow">Thực tập sinh Kỹ thuật Phần mềm · Backend / Full-stack</p>
+          <h1 class="hero-name" id="hero-title">Đặng Văn Khoa</h1>
+          <p class="hero-lede" data-i18n="hero_lede">Sinh viên năm 4 ngành Kỹ thuật Phần mềm. Tôi xây dựng ứng dụng web với Python Flask, PostgreSQL và React — từ thiết kế cơ sở dữ liệu, REST API và phân quyền đến giao diện người dùng. Các dự án tiêu biểu: quản lý spa đa cơ sở, tích hợp AI phân tích da và tư vấn laptop bằng AHP.</p>
 
-            <h1 class="hero-title">
-              <span data-i18n="hero_greeting">Xin chào, tôi là</span><br>
-              <span class="text-gradient" data-i18n="hero_title">Đặng Văn Khoa</span>
-            </h1>
-
-            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; min-height: 2.25rem;">
-              <span id="typingRole" class="typing-role" data-i18n="hero_role">Thực Tập Sinh Phát Triển Phần
-                Mềm</span><span class="typing-cursor">|</span>
-            </h2>
-
-            <p class="hero-subtitle" data-i18n="hero_subtitle">
-              Lập trình viên Full-Stack & Backend đầy nhiệt huyết, chuyên môn về Python Flask, ReactJS, PostgreSQL,
-              RESTful API và thuật toán AI gợi ý.
-            </p>
-
-            <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary">
-                <span data-i18n="hero_cta_projects">Khám Phá Dự Án</span>
-                <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="#contact" class="btn btn-secondary">
-                <span data-i18n="hero_cta_contact">Liên Hệ Ngay</span>
-                <i class="fas fa-envelope"></i>
-              </a>
-            </div>
-
-            <div class="hero-socials">
-              <a href="https://github.com/dangkhoa18052004" target="_blank" class="social-link" title="GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="mailto:dangkhoa18052004qni@gmail.com" class="social-link" title="Email">
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a href="tel:0387829152" class="social-link" title="Phone">
-                <i class="fas fa-phone-alt"></i>
-              </a>
-            </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="hero_cta_projects">Xem dự án</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn-outline" href="./CV_DANGVANKHOA_VI.pdf" data-open-cv data-cv-link target="_blank"
+              rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="hero_cta_cv">Xem / tải CV</span>
+            </a>
           </div>
 
-          <div class="hero-visual reveal reveal-right">
-            <div class="avatar-wrapper tilt-card">
-              <img src="./assets/avt.jpg" alt="Đặng Văn Khoa Avatar" class="avatar-img">
-            </div>
-
-            <!-- Floating Badges -->
-            <div class="floating-tech-badge badge-1">
-              <i class="fab fa-python"></i>
-              <span>Python & Flask</span>
-            </div>
-            <div class="floating-tech-badge badge-2">
-              <i class="fab fa-react"></i>
-              <span>ReactJS & JS</span>
-            </div>
-            <div class="floating-tech-badge badge-3">
-              <i class="fas fa-database"></i>
-              <span>PostgreSQL</span>
-            </div>
-          </div>
+          <ul class="hero-links">
+            <li>
+              <a href="https://github.com/dangkhoa18052004" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                <span>github.com/dangkhoa18052004</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:dangkhoa18052004qni@gmail.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                <span class="break-anywhere">dangkhoa18052004qni@gmail.com</span>
+              </a>
+            </li>
+          </ul>
         </div>
+
+        <aside class="hero-card" data-i18n-attr="aria-label:facts_label" aria-label="Thông tin nhanh">
+          <div class="hero-card-top">
+            <div>
+              <p class="label" data-i18n="fact_looking_k">Đang tìm</p>
+              <p class="hero-card-status status status-live" data-i18n="fact_looking_v">Vị trí thực tập Backend hoặc Full‑stack</p>
+            </div>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="fact_edu_k">Học vấn</dt>
+              <dd><span data-i18n="fact_edu_v">Kỹ thuật Phần mềm, ĐH Tài nguyên và Môi trường TP.HCM</span>
+                <span class="fact-sub" data-i18n="fact_edu_years">2022 – 04/2027 (dự kiến tốt nghiệp)</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="fact_intern_k">Thực tập</dt>
+              <dd>Automation Land <span class="fact-sub">04/2026 – 06/2026</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="fact_loc_k">Khu vực</dt>
+              <dd data-i18n="fact_loc_v">TP. Hồ Chí Minh</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
 
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section id="about" class="section-padding">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="about_tag">TỔNG QUAN</span>
-          <h2 class="section-title" data-i18n="about_title">Giới Thiệu Bản Thân</h2>
+    <!-- ==================== PROJECTS ==================== -->
+    <section aria-labelledby="projects-title" class="section" id="projects">
+     <div class="container">
+      <header class="section-head">
+       <div>
+        <h2 class="section-title" data-i18n="projects_title" id="projects-title">
+         Dự án nổi bật
+        </h2>
+        <p class="section-intro" data-i18n="projects_intro">
+         Ba dự án: quản lý spa đa cơ sở, phân tích da với BinSpa AI và tư vấn laptop bằng AHP. Khám phá giao diện, luồng xử lý và bản demo của từng dự án.
+        </p>
+       </div>
+      </header>
+      <article aria-labelledby="p2-title" class="project-feature">
+       <div class="feature-media">
+        <figure class="shot shot-main">
+         <img alt="Bin Spa: chọn ngày giờ đặt lịch và nguồn thanh toán hoặc lượt liệu trình" data-i18n-attr="alt:p2_img_main" height="1000" loading="lazy" sizes="(min-width: 960px) 640px, 100vw" src="./assets/img/spa-booking-current-800.webp" srcset="./assets/img/spa-booking-current-800.webp 800w, ./assets/img/spa-booking-current-1600.webp 1440w" width="1440"/>
+        </figure>
+        <figure class="shot shot-sub">
+         <img alt="Bin Spa: trang tổng quan vận hành và lịch phục vụ của nhân viên" data-i18n-attr="alt:p2_img_sub" height="1000" loading="lazy" sizes="(min-width: 960px) 640px, 100vw" src="./assets/img/spa-dashboard-current-800.webp" srcset="./assets/img/spa-dashboard-current-800.webp 800w, ./assets/img/spa-dashboard-current-1600.webp 1440w" width="1440"/>
+        </figure>
+       </div>
+       <div class="feature-body">
+        <p class="project-meta">
+         <span>
+          2026
+         </span>
+         <span aria-hidden="true">
+          ·
+         </span>
+         <span>
+          Full-stack Developer
+         </span>
+         <span class="status status-live" data-i18n="status_live">
+          Có demo trực tuyến
+         </span>
+        </p>
+        <h3 class="project-title project-title-lg" id="p2-title">
+         Bin Spa — SPA Management System
+        </h3>
+        <p class="project-summary" data-i18n="p2_summary">
+         Hệ thống vận hành spa đa cơ sở: khách hàng đặt lịch, mua gói và theo dõi liệu trình; lễ tân, nhân viên, quản lý và admin làm việc theo quyền tại từng cơ sở.
+        </p>
+        <h4 class="label" data-i18n="label_features">
+         Chức năng chính
+        </h4>
+        <ul class="dash-list">
+         <li data-i18n="p2_f1">
+          Đặt, đổi và hủy lịch; chọn cơ sở, dịch vụ, khung giờ và nhân viên còn trống.
+         </li>
+         <li data-i18n="p2_f2">
+          Phân quyền theo vai trò và cơ sở; xác thực JWT, OTP qua email và quản lý phiên.
+         </li>
+         <li data-i18n="p2_f3">
+          Quản lý gói và lượt liệu trình; thanh toán tiền mặt, VietQR/SePay theo cấu hình.
+         </li>
+         <li data-i18n="p2_f4">
+          Chấm công GPS, ca làm, công lương, chăm sóc khách hàng và báo cáo kinh doanh.
+         </li>
+        </ul>
+        <p class="stack">
+         <span class="label" data-i18n="label_stack">
+          Công nghệ
+         </span>
+         Python · Flask · PostgreSQL · React · TypeScript · JWT
+        </p>
+        <div class="project-links">
+         <a class="btn btn-primary btn-sm" href="https://binspa.id.vn" rel="noopener" target="_blank">
+          <span data-i18n="btn_demo">
+           Xem demo
+          </span>
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-external">
+           </use>
+          </svg>
+          <span class="visually-hidden" data-i18n="sr_new_tab">
+           (mở tab mới)
+          </span>
+         </a>
+         <a class="btn btn-outline btn-sm" href="https://github.com/dangkhoa18052004/SPA" rel="noopener" target="_blank">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-github">
+           </use>
+          </svg>
+          <span data-i18n="btn_source">
+           Mã nguồn
+          </span>
+          <span class="visually-hidden" data-i18n="sr_new_tab">
+           (mở tab mới)
+          </span>
+         </a>
+         <button class="text-link js-only" data-project="p2" type="button">
+          <span data-i18n="btn_details">
+           Chi tiết dự án
+          </span>
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-arrow-right">
+           </use>
+          </svg>
+         </button>
         </div>
-
-        <div class="about-grid">
-          <div class="about-card reveal reveal-left">
-            <p class="about-text" data-i18n="about_text_1">
-              Tôi là sinh viên năm 4 ngành Kỹ thuật Phần mềm tại Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh (2022
-              -
-              04/2027, dự kiến tốt nghiệp), có kinh nghiệm thực tế trong việc thiết kế và phát triển ứng dụng
-              Full-stack, các dịch vụ Backend
-              chuẩn RESTful API và các hệ thống hỗ trợ quyết định thông minh bằng Python Flask & PostgreSQL.
-            </p>
-            <p class="about-text" data-i18n="about_text_2">
-              Mong muốn ứng dụng kiến thức chuyên môn về thiết kế CSDL, xác thực JWT, lập trình ứng dụng di động Flutter
-              và xây dựng giao diện responsive để đóng góp giá trị cho các dự án phần mềm thực tế.
-            </p>
-          </div>
-
-          <div class="about-stats reveal reveal-right">
-            <div class="stat-item tilt-card">
-              <div class="stat-number"><span class="stat-count" data-target="3">0</span>+</div>
-              <div class="stat-label" data-i18n="stat_projects">Dự Án Hoàn Thành</div>
-            </div>
-            <div class="stat-item tilt-card">
-              <div class="stat-number"><span class="stat-count" data-target="3">0</span></div>
-              <div class="stat-label" data-i18n="stat_experience">Tháng Thực Tập</div>
-            </div>
-            <div class="stat-item tilt-card">
-              <div class="stat-number"><span class="stat-count" data-target="10">0</span>+</div>
-              <div class="stat-label" data-i18n="stat_tech">Công Nghệ Sử Dụng</div>
-            </div>
-            <div class="stat-item tilt-card" hidden>
-              <div class="stat-number" hidden><span class="stat-count" data-target="100">0</span>%</div>
-              <div class="stat-label" data-i18n="stat_passion">Đam Mê Học Hỏi</div>
-            </div>
-          </div>
+       </div>
+      </article>
+      <div class="project-grid">
+       <article aria-labelledby="ai-title" class="project-card">
+        <figure class="card-media">
+         <img alt="BinSpa AI: chọn hoặc chụp ảnh, đồng ý phân tích và xem lịch sử soi da" data-i18n-attr="alt:ai_img" height="1000" loading="lazy" sizes="(min-width: 960px) 640px, 100vw" src="./assets/img/binspa-ai-home-800.webp" srcset="./assets/img/binspa-ai-home-800.webp 800w, ./assets/img/binspa-ai-home-1600.webp 1440w" width="1440"/>
+        </figure>
+        <div class="card-body">
+         <p class="project-meta">
+          <span>
+           2026
+          </span>
+          <span aria-hidden="true">
+           ·
+          </span>
+          <span>
+           AI &amp; Backend Developer
+          </span>
+          <span class="status status-live" data-i18n="ai_status">
+           Demo cần đăng nhập
+          </span>
+         </p>
+         <h3 class="project-title" id="ai-title">
+          BinSpa AI — Skin Analysis
+         </h3>
+         <p class="project-summary" data-i18n="ai_summary">
+          Dự án thị giác máy tính phân tích ảnh da: phát hiện vùng tổn thương, phân loại và hiển thị kết quả trong Bin Spa. Có luồng chọn ảnh, đồng ý phân tích, xem kết quả và gợi ý dịch vụ.
+         </p>
+         <p class="stack">
+          <span class="label" data-i18n="label_stack">
+           Công nghệ
+          </span>
+          Python · PyTorch · Ultralytics · RT-DETR · EfficientNet-B0 · RF-DETR · Flask API
+         </p>
+         <div class="project-links">
+          <a class="btn btn-primary btn-sm" href="https://binspa.id.vn/skin-analysis" rel="noopener" target="_blank">
+           <span data-i18n="btn_demo">
+            Xem demo
+           </span>
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-external">
+            </use>
+           </svg>
+           <span class="visually-hidden" data-i18n="sr_new_tab">
+            (mở tab mới)
+           </span>
+          </a>
+          <button class="text-link js-only" data-project="ai" type="button">
+           <span data-i18n="btn_details">
+            Chi tiết dự án
+           </span>
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-arrow-right">
+            </use>
+           </svg>
+          </button>
+         </div>
         </div>
-
-        <!-- Live GitHub Activity & Code Metrics Widget (Hidden)
-        <div class="github-metrics-card reveal reveal-scale stagger-2" style="margin-top: 2.5rem; display: none;">
-          <div class="github-metrics-header">
-            <div class="github-user-badge">
-              <i class="fab fa-github"></i>
-              <div>
-                <h4 style="margin: 0; font-size: 1.05rem; font-weight: 700;">GitHub Coding Overview</h4>
-                <a href="https://github.com/dangkhoa18052004" target="_blank"
-                  style="font-size: 0.82rem; color: var(--primary-accent);">@dangkhoa18052004</a>
-              </div>
-            </div>
-            <div class="status-indicator-badge">
-              <span class="status-dot"></span>
-              <span data-i18n="github_status">🟢 Sẵn sàng làm việc / Open for Hire</span>
-            </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-item">
-              <span class="metric-val">350+</span>
-              <span class="metric-lbl" data-i18n="stat_commits">GitHub Commits</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-val">45,000+</span>
-              <span class="metric-lbl" data-i18n="stat_loc">Dòng Code Viết</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-val">12+</span>
-              <span class="metric-lbl" data-i18n="stat_repos">Repositories</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-val">100%</span>
-              <span class="metric-lbl" data-i18n="stat_clean_code">Clean Code & Git Flow</span>
-            </div>
-          </div>
-
-          <div class="tech-dist-bar-wrapper">
-            <div class="tech-dist-header">
-              <span style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="lang_dist">Phân bổ ngôn ngữ lập
-                trình chính</span>
-            </div>
-            <div class="tech-dist-bar">
-              <div class="dist-segment" style="width: 40%; background: #3776ab;" title="Python 40%"></div>
-              <div class="dist-segment" style="width: 30%; background: #f7df1e;" title="JavaScript 30%"></div>
-              <div class="dist-segment" style="width: 15%; background: #336791;" title="PostgreSQL SQL 15%"></div>
-              <div class="dist-segment" style="width: 15%; background: #02569b;" title="Dart/Flutter 15%"></div>
-            </div>
-            <div class="tech-dist-legend">
-              <span><i class="fas fa-circle" style="color: #3776ab;"></i> Python (40%)</span>
-              <span><i class="fas fa-circle" style="color: #f7df1e;"></i> JavaScript (30%)</span>
-              <span><i class="fas fa-circle" style="color: #336791;"></i> SQL (15%)</span>
-              <span><i class="fas fa-circle" style="color: #02569b;"></i> Dart/Flutter (15%)</span>
-            </div>
-          </div>
+       </article>
+       <article aria-labelledby="p1-title" class="project-card">
+        <figure class="card-media">
+         <img alt="Giao diện hiện tại của hệ thống tư vấn laptop bằng AHP và AI" data-i18n-attr="alt:p1_img" height="1000" loading="lazy" sizes="(min-width: 960px) 640px, 100vw" src="./assets/img/laptop-home-current-800.webp" srcset="./assets/img/laptop-home-current-800.webp 800w, ./assets/img/laptop-home-current-1600.webp 1440w" width="1440"/>
+        </figure>
+        <div class="card-body">
+         <p class="project-meta">
+          <span>
+           2025
+          </span>
+          <span aria-hidden="true">
+           ·
+          </span>
+          <span>
+           Full-stack Developer
+          </span>
+          <span class="status status-live" data-i18n="status_live">
+           Có demo trực tuyến
+          </span>
+         </p>
+         <h3 class="project-title" id="p1-title">
+          AI Laptop Recommendation System
+         </h3>
+         <p class="project-summary" data-i18n="p1_summary">
+          Gợi ý laptop cho sinh viên theo ngành học và nhu cầu: lọc cứng theo điều kiện, AI chấm điểm sơ bộ để rút gọn danh sách, rồi dùng AHP so sánh cặp 8 tiêu chí để xếp hạng.
+         </p>
+         <p class="stack">
+          <span class="label" data-i18n="label_stack">
+           Công nghệ
+          </span>
+          Python 3 · Flask · SQLAlchemy · PostgreSQL (Neon) · Numpy / Pandas / Scikit-learn · React (Vite)
+         </p>
+         <div class="project-links">
+          <a class="btn btn-primary btn-sm" href="https://analytic-hierarchy-process-one.vercel.app" rel="noopener" target="_blank">
+           <span data-i18n="btn_demo">
+            Xem demo
+           </span>
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-external">
+            </use>
+           </svg>
+           <span class="visually-hidden" data-i18n="sr_new_tab">
+            (mở tab mới)
+           </span>
+          </a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/dangkhoa18052004/LAPTOP_1" rel="noopener" target="_blank">
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-github">
+            </use>
+           </svg>
+           <span data-i18n="btn_source">
+            Mã nguồn
+           </span>
+           <span class="visually-hidden" data-i18n="sr_new_tab">
+            (mở tab mới)
+           </span>
+          </a>
+          <button class="text-link js-only" data-project="p1" type="button">
+           <span data-i18n="btn_details">
+            Chi tiết dự án
+           </span>
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-arrow-right">
+            </use>
+           </svg>
+          </button>
+         </div>
         </div>
-        -->
-
+       </article>
       </div>
+     </div>
     </section>
 
-    <!-- ==================== SKILLS SECTION ==================== -->
-    <section id="skills" class="section-padding" style="background: var(--bg-secondary);">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="skills_tag">CHUYÊN MÔN</span>
-          <h2 class="section-title" data-i18n="skills_title">Kỹ Năng & Công Nghệ</h2>
-          <p class="section-description" data-i18n="skills_desc">
-            Tập hợp các công nghệ và công cụ lập trình tôi sử dụng thành thạo trong phát triển phần mềm.
-          </p>
-        </div>
+    <!-- ==================== ABOUT & SKILLS ==================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <header class="section-head section-head-stacked">
+          <h2 class="section-title" id="about-title" data-i18n="about_title">Giới thiệu</h2>
+        </header>
 
-        <div class="skills-grid">
-          <!-- Languages -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-1">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-code"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_languages">Ngôn Ngữ Lập Trình</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fab fa-python" style="color: #3776ab;"></i> Python</span>
-              <span class="skill-tag"><i class="fab fa-java" style="color: #f89820;"></i> Java</span>
-              <span class="skill-tag"><i class="fab fa-js-square" style="color: #f7df1e;"></i> JavaScript</span>
-              <span class="skill-tag"><i class="fas fa-mobile-alt" style="color: #0175c2;"></i> Dart</span>
-            </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Python (Core & Backend)</span><span>90%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="90%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>JavaScript & ES6+</span><span>85%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="85%"></div>
-                </div>
-              </div>
-            </div>
+        <div class="split-body">
+          <div class="prose">
+            <p data-i18n="about_p1">Tôi là sinh viên năm 4 ngành Kỹ thuật Phần mềm tại Đại học Tài nguyên và Môi trường
+              TP. Hồ Chí Minh, dự kiến tốt nghiệp tháng 04/2027. Phần lớn dự án của tôi là ứng dụng web dùng Flask và
+              PostgreSQL, trong đó tôi làm từ thiết kế cơ sở dữ liệu, API đến giao diện.</p>
+            <p data-i18n="about_p2">Tôi đang tìm vị trí thực tập Backend hoặc Full-stack để áp dụng kinh nghiệm thiết kế cơ sở dữ liệu, xây dựng REST API với JWT, phát triển giao diện React và tích hợp AI vào sản phẩm thực tế.</p>
           </div>
 
-          <!-- Backend -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-2">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-server"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_backend">Backend & API</h3>
+          <h3 class="subhead" data-i18n="skills_title">Kỹ năng theo nhóm</h3>
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>Backend</dt>
+              <dd>Python, Flask, REST API, JWT, SQLAlchemy</dd>
+              <dd class="skill-proof"><span data-i18n="used_in">Dùng trong</span> SPA · Laptop</dd>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fas fa-pepper-hot" style="color: #000;"></i> Python Flask</span>
-              <span class="skill-tag"><i class="fas fa-network-wired" style="color: #00f2fe;"></i> RESTful APIs</span>
-              <span class="skill-tag"><i class="fas fa-key" style="color: #e34f26;"></i> JWT Authentication</span>
+            <div class="skill-row">
+              <dt>Frontend</dt>
+              <dd>JavaScript, ReactJS, HTML/CSS, Tailwind CSS, Jinja2</dd>
+              <dd class="skill-proof"><span data-i18n="used_in">Dùng trong</span> SPA · Laptop</dd>
             </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Python Flask Microservices</span><span>90%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="90%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>RESTful API Design & JWT</span><span>88%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="88%"></div>
-                </div>
-              </div>
+            <div class="skill-row">
+              <dt data-i18n="sk_db">Cơ sở dữ liệu</dt>
+              <dd data-i18n="sk_db_v">PostgreSQL (thiết kế lược đồ, truy vấn SQL)</dd>
+              <dd class="skill-proof"><span data-i18n="used_in">Dùng trong</span> SPA · Laptop</dd>
             </div>
-          </div>
-
-          <!-- Databases -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-3">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-database"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_database">Cơ Sở Dữ Liệu</h3>
+            <div class="skill-row">
+              <dt data-i18n="sk_ai">AI / Thị giác máy tính</dt><dd>PyTorch, RT-DETR, EfficientNet-B0, RF-DETR</dd><dd class="skill-proof"><span data-i18n="used_in">Dùng trong</span> BinSpa AI</dd>
             </div>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fas fa-database" style="color: #336791;"></i> PostgreSQL</span>
-              <span class="skill-tag"><i class="fas fa-server" style="color: #cc292b;"></i> SQL Server</span>
-              <span class="skill-tag"><i class="fas fa-leaf" style="color: #47a248;"></i> MongoDB</span>
+            <div class="skill-row">
+              <dt data-i18n="sk_tools">Công cụ &amp; kiểm thử</dt>
+              <dd data-i18n="sk_tools_v">Git, GitHub, Postman, VS Code; kiểm thử chức năng, hồi quy và API</dd>
+              <dd class="skill-proof" data-i18n="sk_tools_proof">Thực tập tại Automation Land</dd>
             </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>PostgreSQL & Relational DB</span><span>85%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="85%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>SQL Queries & Schema Design</span><span>85%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="85%"></div>
-                </div>
-              </div>
+            <div class="skill-row">
+              <dt data-i18n="sk_other">Khác</dt>
+              <dd>Java, SQL Server, MongoDB</dd>
+              <dd class="skill-proof"></dd>
             </div>
-          </div>
-
-          <!-- Frontend -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-1">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-laptop-code"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_frontend">Frontend & UI</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fab fa-react" style="color: #61dafb;"></i> ReactJS</span>
-              <span class="skill-tag"><i class="fab fa-html5" style="color: #e34f26;"></i> HTML5</span>
-              <span class="skill-tag"><i class="fab fa-css3-alt" style="color: #1572b6;"></i> CSS3 & Flex/Grid</span>
-              <span class="skill-tag"><i class="fas fa-mobile-alt" style="color: #02569b;"></i> Flutter (Mobile)</span>
-            </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>ReactJS & Modern Web UI</span><span>82%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="82%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Flutter Mobile App Dev</span><span>75%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="75%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tools -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-2">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-tools"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_tools">Công Cụ & Môi Trường</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fab fa-git-alt" style="color: #f05032;"></i> Git</span>
-              <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
-              <span class="skill-tag"><i class="fas fa-paper-plane" style="color: #ff6c37;"></i> Postman</span>
-              <span class="skill-tag"><i class="fas fa-code" style="color: #007acc;"></i> VS Code</span>
-            </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Git / GitHub Workflows</span><span>88%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="88%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Postman API Testing & Debugging</span><span>90%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="90%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Soft Skills -->
-          <div class="skill-category-card tilt-card spotlight-card reveal reveal-scale stagger-3">
-            <div class="skill-category-header">
-              <div class="skill-icon-wrapper"><i class="fas fa-user-check"></i></div>
-              <h3 class="skill-category-title" data-i18n="cat_softskills">Kỹ Năng Mềm</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag" data-i18n="skill_problem_solving">Giải quyết vấn đề</span>
-              <span class="skill-tag" data-i18n="skill_teamwork">Làm việc nhóm</span>
-              <span class="skill-tag" data-i18n="skill_self_learning">Tự học & Nghiên cứu</span>
-              <span class="skill-tag" data-i18n="skill_communication">Giao tiếp hiệu quả</span>
-              <span class="skill-tag" data-i18n="skill_time_management">Quản lý thời gian</span>
-            </div>
-            <div class="skill-progress-wrapper">
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Tự Học & Nghiên Cứu Công Nghệ</span><span>95%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="95%"></div>
-                </div>
-              </div>
-              <div class="skill-progress-item">
-                <div class="skill-item-header"><span>Tư Duy Logics & Giải Quyết Lỗi</span><span>90%</span></div>
-                <div class="skill-progress-bar">
-                  <div class="skill-progress-fill" data-progress="90%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PROJECTS SECTION ==================== -->
-    <section id="projects" class="section-padding">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="projects_tag">SẢN PHẨM</span>
-          <h2 class="section-title" data-i18n="projects_title">Dự Án Nổi Bật</h2>
-          <p class="section-description" data-i18n="projects_desc">
-            Các hệ thống tiêu biểu tôi đã phát triển bao gồm Web AI Gợi ý, Hệ thống Quản lý SPA và App Đặt lịch Khám
-            bệnh.
-          </p>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="project-filters reveal">
-          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tất Cả</button>
-          <button class="filter-btn" data-filter="fullstack" data-i18n="filter_fullstack">Full-Stack</button>
-          <button class="filter-btn" data-filter="backend" data-i18n="filter_backend">Backend & Mobile</button>
-          <button class="filter-btn" data-filter="ai" data-i18n="filter_ai">AI & Data</button>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: AI Laptop Recommendation System -->
-          <div class="project-card tilt-card reveal stagger-1" data-category="fullstack ai"
-            data-skills="python flask reactjs postgresql ahp javascript">
-            <div class="project-img-wrapper">
-              <img src="./assets/project-laptop.png" alt="AI Laptop Recommendation System" class="project-img">
-              <span class="project-year-badge">2025</span>
-            </div>
-            <div class="project-content">
-              <div class="project-role" data-i18n="p1_role">Full-stack Developer | 2025</div>
-              <h3 class="project-title" data-i18n="p1_title">AI Laptop Recommendation System</h3>
-              <p class="project-desc" data-i18n="p1_desc">
-                Hệ thống tư vấn và gợi ý laptop thông minh ứng dụng phương pháp Phân tích Thứ bậc Analytic Hierarchy
-                Process (AHP) giúp cá nhân hóa kết quả theo nhu cầu người dùng.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-badge">Python Flask</span>
-                <span class="tech-badge">ReactJS</span>
-                <span class="tech-badge">PostgreSQL</span>
-                <span class="tech-badge">AHP Algorithm</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://analytic-hierarchy-process-one.vercel.app" target="_blank"
-                  class="btn-project btn-project-primary">
-                  <i class="fas fa-external-link-alt"></i> <span data-i18n="btn_demo">Live Demo</span>
-                </a>
-                <a href="https://github.com/dangkhoa18052004/LAPTOP_1.git" target="_blank"
-                  class="btn-project btn-project-secondary">
-                  <i class="fab fa-github"></i> <span data-i18n="btn_github">Mã Nguồn</span>
-                </a>
-                <button onclick="openProjectModal('p1')" class="btn-project btn-project-secondary">
-                  <i class="fas fa-info-circle"></i> <span data-i18n="btn_details">Chi Tiết</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: SPA Management System -->
-          <div class="project-card tilt-card reveal stagger-2" data-category="fullstack"
-            data-skills="python flask javascript postgresql realtime html css">
-            <div class="project-img-wrapper">
-              <img src="./assets/project-spa.png" alt="SPA Management System" class="project-img">
-              <span class="project-year-badge">2026</span>
-            </div>
-            <div class="project-content">
-              <div class="project-role" data-i18n="p2_role">Full-stack Developer | 2026</div>
-              <h3 class="project-title" data-i18n="p2_title">SPA Management System</h3>
-              <p class="project-desc" data-i18n="p2_desc">
-                Hệ thống quản lý SPA toàn diện hỗ trợ đặt lịch hẹn trực tuyến, quản lý thông tin khách hàng, dịch vụ,
-                hóa đơn và nhắn tin tư vấn thời gian thực.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-badge">Python Flask</span>
-                <span class="tech-badge">JavaScript</span>
-                <span class="tech-badge">PostgreSQL</span>
-                <span class="tech-badge">Real-time Messaging</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://binspa.id.vn" target="_blank" class="btn-project btn-project-primary">
-                  <i class="fas fa-external-link-alt"></i> <span data-i18n="btn_demo">Live Demo</span>
-                </a>
-                <a href="https://github.com/dangkhoa18052004/SPA.git" target="_blank"
-                  class="btn-project btn-project-secondary">
-                  <i class="fab fa-github"></i> <span data-i18n="btn_github">Mã Nguồn</span>
-                </a>
-                <button onclick="openProjectModal('p2')" class="btn-project btn-project-secondary">
-                  <i class="fas fa-info-circle"></i> <span data-i18n="btn_details">Chi Tiết</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: Medical Appointment Booking System (DLKB) -->
-          <div class="project-card tilt-card reveal stagger-3" data-category="backend"
-            data-skills="python flask flutter dart postgresql jwt restapi">
-            <div class="project-img-wrapper">
-              <img src="./assets/project-medical.png" alt="Medical Appointment Booking System" class="project-img">
-              <span class="project-year-badge">2026</span>
-            </div>
-            <div class="project-content">
-              <div class="project-role" data-i18n="p3_role">Backend & Mobile Developer | 2026</div>
-              <h3 class="project-title" data-i18n="p3_title">Medical Appointment Booking System (DLKB)</h3>
-              <p class="project-desc" data-i18n="p3_desc">
-                Ứng dụng di động Flutter & RESTful API Flask hỗ trợ bệnh nhân tìm kiếm bác sĩ, đặt lịch khám trực tuyến,
-                quản lý ca khám và thanh toán tiện lợi.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-badge">Python Flask</span>
-                <span class="tech-badge">Flutter</span>
-                <span class="tech-badge">PostgreSQL</span>
-                <span class="tech-badge">JWT Auth</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/dangkhoa18052004/DLKB.git" target="_blank"
-                  class="btn-project btn-project-primary">
-                  <i class="fab fa-github"></i> <span data-i18n="btn_github">Mã Nguồn</span>
-                </a>
-                <button onclick="openProjectModal('p3')" class="btn-project btn-project-secondary">
-                  <i class="fas fa-info-circle"></i> <span data-i18n="btn_details">Chi Tiết</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
-    <section id="experience" class="section-padding" style="background: var(--bg-secondary);">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="exp_tag">HÀNH TRÌNH</span>
-          <h2 class="section-title" data-i18n="exp_title">Kinh Nghiệm & Học Vấn</h2>
-        </div>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container split">
+        <header class="section-head section-head-stacked">
+          <h2 class="section-title" id="experience-title" data-i18n="exp_title">Kinh nghiệm &amp; học vấn</h2>
+        </header>
 
-        <div class="timeline-grid">
-          <!-- Work Experience Column -->
-          <div class="reveal reveal-left">
-            <h3 class="timeline-column-title">
-              <i class="fas fa-briefcase"></i> <span data-i18n="timeline_work">Kinh Nghiệm Làm Việc</span>
-            </h3>
-            <div class="timeline-list">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card tilt-card">
-                  <div class="timeline-date">04/2026 - 06/2026</div>
-                  <h4 class="timeline-title" data-i18n="work_role_1">Thực Tập Sinh Phần Mềm</h4>
-                  <div class="timeline-company" data-i18n="work_company_1">Automation Land (04/2026 - 06/2026)</div>
-                  <ul class="timeline-bullets">
-                    <li data-i18n="work_bullet_1">Thực hiện kiểm thử chức năng, giao diện, hồi quy và API cơ bản theo
-                      yêu cầu dự án.</li>
-                    <li data-i18n="work_bullet_2">Thiết kế test case, ghi nhận lỗi (bugs), xác minh bản sửa lỗi và phối
-                      hợp chặt chẽ với đội ngũ phát triển.</li>
-                  </ul>
-                </div>
+        <div class="split-body">
+          <ol class="timeline">
+            <li class="entry">
+              <p class="entry-date">04/2026 — 06/2026</p>
+              <div class="entry-body">
+                <p class="entry-type" data-i18n="exp_type_work">Thực tập</p>
+                <h3 class="entry-title"><span data-i18n="work_role_1">Thực Tập Sinh Phần Mềm</span> · Automation Land
+                </h3>
+                <ul class="dash-list">
+                  <li data-i18n="work_bullet_1">Thực hiện kiểm thử chức năng, giao diện, hồi quy và API cơ bản theo yêu
+                    cầu dự án.</li>
+                  <li data-i18n="work_bullet_2">Thiết kế test case, ghi nhận lỗi (bugs), xác minh bản sửa lỗi và phối hợp
+                    chặt chẽ với đội ngũ phát triển.</li>
+                </ul>
               </div>
-            </div>
-          </div>
+            </li>
+            <li class="entry" id="education">
+              <p class="entry-date" data-i18n="edu_years">2022 — 04/2027 (dự kiến tốt nghiệp)</p>
+              <div class="entry-body">
+                <p class="entry-type" data-i18n="exp_type_edu">Học vấn</p>
+                <h3 class="entry-title" data-i18n="edu_degree">Sinh viên năm 4 - Ngành Kỹ thuật Phần mềm</h3>
+                <p class="entry-org" data-i18n="edu_school">Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh</p>
+                <p class="entry-text" data-i18n="edu_desc">Đào tạo bài bản về tư duy thuật toán, thiết kế hệ thống phần
+                  mềm, cơ sở dữ liệu và quy trình phát triển Agile/Scrum.</p>
+              </div>
+            </li>
+          </ol>
 
-          <!-- Education Column -->
-          <div id="education" class="reveal reveal-right">
-            <h3 class="timeline-column-title">
-              <i class="fas fa-graduation-cap"></i> <span data-i18n="timeline_edu">Học Vấn & Bằng Cấp</span>
-            </h3>
-            <div class="timeline-list">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card tilt-card">
-                  <div class="timeline-date" data-i18n="edu_years">2022 - 04/2027 (Dự kiến tốt nghiệp)</div>
-                  <h4 class="timeline-title" data-i18n="edu_degree">Sinh viên năm 4 - Ngành Kỹ thuật Phần mềm</h4>
-                  <div class="timeline-company" data-i18n="edu_school">Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh
-                  </div>
-                  <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="edu_desc">
-                    Đào tạo bài bản về tư duy thuật toán, thiết kế hệ thống phần mềm, cơ sở dữ liệu và quy trình phát
-                    triển Agile/Scrum.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a class="text-link" href="./CV_DANGVANKHOA_VI.pdf" data-open-cv data-cv-link target="_blank"
+            rel="noopener">
+            <span data-i18n="exp_cv_link">Xem CV đầy đủ</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CERTIFICATIONS & ACHIEVEMENTS SECTION (Hidden) ==================== -->
-    <section id="certifications" class="section-padding" style="display: none !important;">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="cert_tag">CHỨNG NHẬN</span>
-          <h2 class="section-title" data-i18n="cert_title">Bằng Cấp & Chứng Chỉ</h2>
-          <p class="section-description" data-i18n="cert_desc">
-            Các chứng nhận chuyên môn, quá trình thực tập và thành tích học tập đạt được.
-          </p>
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <header class="section-head section-head-stacked">
+            <h2 class="section-title" id="contact-title" data-i18n="contact_title">Liên hệ</h2>
+          </header>
+          <p class="section-intro" data-i18n="contact_lede">Tôi đang tìm vị trí thực tập Software Engineering hướng
+            Backend hoặc Full-stack. Bạn có thể liên hệ trực tiếp qua email hoặc gửi tin nhắn bằng biểu mẫu.</p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:dangkhoa18052004qni@gmail.com" class="break-anywhere">dangkhoa18052004qni@gmail.com</a>
+                <button type="button" class="icon-btn icon-btn-sm js-only" data-copy="dangkhoa18052004qni@gmail.com"
+                  data-i18n-attr="aria-label:copy_email" aria-label="Sao chép email">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="c_phone">Điện thoại</dt>
+              <dd>
+                <a href="tel:+84387829152">0387 829 152</a>
+                <button type="button" class="icon-btn icon-btn-sm js-only" data-copy="0387829152"
+                  data-i18n-attr="aria-label:copy_phone" aria-label="Sao chép số điện thoại">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/dangkhoa18052004" target="_blank"
+                  rel="noopener">github.com/dangkhoa18052004</a></dd>
+            </div>
+            <div>
+              <dt>CV</dt>
+              <dd><a href="./CV_DANGVANKHOA_VI.pdf" data-open-cv data-cv-link target="_blank" rel="noopener"
+                  data-i18n="c_cv_link">Xem / tải CV (Tiếng Việt · English)</a></dd>
+            </div>
+            <div>
+              <dt data-i18n="c_location">Khu vực</dt>
+              <dd data-i18n="fact_loc_v">TP. Hồ Chí Minh</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="certs-grid">
-          <!-- Cert 1: Software Testing Internship Certificate -->
-          <div class="cert-card tilt-card reveal stagger-1">
-            <div class="cert-icon-wrapper">
-              <i class="fas fa-award"></i>
-            </div>
-            <div class="cert-content">
-              <div class="cert-issuer">Automation Land</div>
-              <h3 class="cert-name" data-i18n="cert1_name">Chứng Nhận Thực Tập Sinh Phần Mềm</h3>
-              <p class="cert-desc" data-i18n="cert1_desc">
-                Hoàn thành xuất sắc kỳ thực tập phát triển & kiểm thử phần mềm, thiết kế test case, kiểm thử API và xác
-                minh sửa lỗi.
-              </p>
-              <div class="cert-date"><i class="far fa-calendar-alt"></i> 04/2026 - 06/2026</div>
-            </div>
-          </div>
-
-          <!-- Cert 2: Software Engineering Degree Candidate -->
-          <div class="cert-card tilt-card reveal stagger-2">
-            <div class="cert-icon-wrapper">
-              <i class="fas fa-user-graduate"></i>
-            </div>
-            <div class="cert-content">
-              <div class="cert-issuer">ĐH Tài nguyên và Môi trường TP.HCM</div>
-              <h3 class="cert-name" data-i18n="cert2_name">Cử Nhân Kỹ Thuật Phần Mềm</h3>
-              <p class="cert-desc" data-i18n="cert2_desc">
-                Chuyên ngành Kỹ thuật Phần mềm, làm chủ kiến trúc Full-stack, thiết kế CSDL, thuật toán và quy trình
-                phần mềm.
-              </p>
-              <div class="cert-date"><i class="far fa-calendar-alt"></i> 2022 - 04/2027</div>
-            </div>
-          </div>
-
-          <!-- Cert 3: Python & RESTful API Specialization -->
-          <div class="cert-card tilt-card reveal stagger-3">
-            <div class="cert-icon-wrapper">
-              <i class="fab fa-python"></i>
-            </div>
-            <div class="cert-content">
-              <div class="cert-issuer">Chuyên Môn Backend</div>
-              <h3 class="cert-name" data-i18n="cert3_name">Python Flask Microservices & JWT</h3>
-              <p class="cert-desc" data-i18n="cert3_desc">
-                Thành thạo xây dựng RESTful API chuẩn hóa, xác thực phân quyền JWT, mã hóa Bcrypt và kiến trúc Blueprint
-                Flask.
-              </p>
-              <div class="cert-date"><i class="far fa-check-circle"></i> Verified Skill</div>
-            </div>
-          </div>
-
-          <!-- Cert 4: PostgreSQL Database Architecture -->
-          <div class="cert-card tilt-card reveal stagger-4">
-            <div class="cert-icon-wrapper">
-              <i class="fas fa-database"></i>
-            </div>
-            <div class="cert-content">
-              <div class="cert-issuer">Cơ Sở Dữ Liệu</div>
-              <h3 class="cert-name" data-i18n="cert4_name">PostgreSQL & Relational Database Design</h3>
-              <p class="cert-desc" data-i18n="cert4_desc">
-                Thiết kế lược đồ quan hệ, tối ưu câu lệnh SQL, quản lý giao dịch ACID và tích hợp ORM SQLAlchemy.
-              </p>
-              <div class="cert-date"><i class="far fa-check-circle"></i> Verified Skill</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="section-padding">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag" data-i18n="contact_tag">KẾT NỐI</span>
-          <h2 class="section-title" data-i18n="contact_title">Liên Hệ Với Tôi</h2>
-          <p class="section-description" data-i18n="contact_desc">
-            Tôi luôn sẵn sàng trao đổi về cơ hội thực tập, công việc hoặc hợp tác phát triển dự án.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info-cards reveal reveal-left">
-            <!-- Phone Card -->
-            <div class="contact-info-card tilt-card">
-              <div class="contact-info-main">
-                <div class="contact-icon-box"><i class="fas fa-phone-alt"></i></div>
-                <div>
-                  <div class="contact-info-label" data-i18n="contact_phone">Số Điện Thoại</div>
-                  <div class="contact-info-val">0387 829 152</div>
-                </div>
-              </div>
-              <button onclick="copyToClipboard('0387829152')" class="btn-copy">
-                <i class="far fa-copy"></i> <span data-i18n="btn_copy">Sao chép</span>
-              </button>
+        <div class="form-card">
+          <h3 class="subhead" id="form-title" data-i18n="form_title">Gửi tin nhắn</h3>
+          <p class="form-note" data-i18n="form_note">Tất cả các trường đều bắt buộc.</p>
+          <form id="contactForm" action="https://formsubmit.co/dangkhoa18052004qni@gmail.com" method="POST"
+            aria-labelledby="form-title" novalidate>
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://dangvankhoa-portfolio.vercel.app/#contact">
+            <div class="honeypot" aria-hidden="true">
+              <label for="f-honey">Leave empty</label>
+              <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off">
             </div>
 
-            <!-- Email Card -->
-            <div class="contact-info-card tilt-card">
-              <div class="contact-info-main">
-                <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
-                <div>
-                  <div class="contact-info-label" data-i18n="contact_email">Địa Chỉ Email</div>
-                  <div class="contact-info-val" style="font-size: 0.9rem;">dangkhoa18052004qni@gmail.com</div>
-                </div>
-              </div>
-              <button onclick="copyToClipboard('dangkhoa18052004qni@gmail.com')" class="btn-copy">
-                <i class="far fa-copy"></i> <span data-i18n="btn_copy">Sao chép</span>
-              </button>
+            <div class="field">
+              <label for="f-name" data-i18n="form_name">Họ và tên</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"
+                aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="form_email">Email của bạn</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required
+                maxlength="160" aria-describedby="f-email-error">
+              <p class="field-error" id="f-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-subject" data-i18n="form_subject">Tiêu đề</label>
+              <input id="f-subject" name="_subject" type="text" required maxlength="160"
+                aria-describedby="f-subject-error">
+              <p class="field-error" id="f-subject-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-message" data-i18n="form_message">Nội dung</label>
+              <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="4000"
+                aria-describedby="f-message-error"></textarea>
+              <p class="field-error" id="f-message-error" hidden></p>
             </div>
 
-            <!-- Location Card -->
-            <div class="contact-info-card tilt-card">
-              <div class="contact-info-main">
-                <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                  <div class="contact-info-label" data-i18n="contact_location">Vị Trí Rất Thuận Tiện</div>
-                  <div class="contact-info-val">TP. Hồ Chí Minh, Việt Nam</div>
-                </div>
-              </div>
-            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
 
-            <!-- GitHub Card -->
-            <div class="contact-info-card tilt-card">
-              <div class="contact-info-main">
-                <div class="contact-icon-box"><i class="fab fa-github"></i></div>
-                <div>
-                  <div class="contact-info-label" data-i18n="contact_github">Trang GitHub</div>
-                  <div class="contact-info-val">github.com/dangkhoa18052004</div>
-                </div>
-              </div>
-              <a href="https://github.com/dangkhoa18052004" target="_blank" class="btn-copy">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Contact Form with FormSubmit integration to Gmail -->
-          <div class="contact-form-card reveal reveal-right">
-            <form id="contactForm" action="https://formsubmit.co/dangkhoa18052004qni@gmail.com" method="POST">
-              <!-- FormSubmit Configuration Fields -->
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_next" value="https://github.com/dangkhoa18052004/portfolio">
-
-              <!-- Recruiter Quick Message Presets -->
-              <div class="preset-chips-wrapper">
-                <span class="preset-chips-label"><i class="fas fa-magic"></i> <span
-                    data-i18n="contact_presets_title">Mẫu tin nhắn nhanh cho Nhà Tuyển Dụng:</span></span>
-                <div class="preset-chips">
-                  <button type="button" class="preset-chip" onclick="applyContactPreset('interview')"><span
-                      data-i18n="preset_interview">Mời Phỏng Vấn</span></button>
-                  <button type="button" class="preset-chip" onclick="applyContactPreset('job')"><span
-                      data-i18n="preset_job">Cơ Hội Việc Làm</span></button>
-                  <button type="button" class="preset-chip" onclick="applyContactPreset('transcript')"><span
-                      data-i18n="preset_transcript">Yêu Cầu Hồ Sơ</span></button>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" data-i18n="form_name">Họ và Tên</label>
-                <input type="text" name="name" class="form-input" required data-i18n-placeholder="form_name"
-                  placeholder="Họ và Tên">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" data-i18n="form_email">Email của bạn</label>
-                <input type="email" name="email" class="form-input" required data-i18n-placeholder="form_email"
-                  placeholder="Email của bạn">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" data-i18n="form_subject">Tiêu đề</label>
-                <input type="text" name="_subject" class="form-input" required data-i18n-placeholder="form_subject"
-                  placeholder="Tiêu đề">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" data-i18n="form_message">Nội dung tin nhắn</label>
-                <textarea name="message" class="form-textarea" required data-i18n-placeholder="form_message"
-                  placeholder="Nội dung tin nhắn"></textarea>
-              </div>
-
-              <div id="formStatus"
-                style="display: none; margin-bottom: 1rem; padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.9rem; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981;">
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <span data-i18n="btn_send">Gửi Tin Nhắn</span>
-                <i class="fas fa-paper-plane"></i>
-              </button>
-            </form>
-          </div>
+            <button type="submit" class="btn btn-primary btn-block" id="formSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label" data-i18n="btn_send">Gửi tin nhắn</span>
+            </button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <a href="#hero" class="logo">
-          Đặng Văn Khoa
-        </a>
-        <p class="footer-copyright" data-i18n="footer_text">
-          © 2026 Đặng Văn Khoa. Xây dựng với tâm huyết và công nghệ Web hiện đại.
-        </p>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Đặng Văn Khoa</p>
+      <p class="footer-note" data-i18n="footer_note">Viết bằng HTML, CSS và JavaScript · Triển khai trên Vercel</p>
+      <a class="text-link" href="#top" data-i18n="back_top">Lên đầu trang ↑</a>
     </div>
   </footer>
 
-  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
-  <div class="modal-overlay" id="projectModal" onclick="if(event.target === this) closeProjectModal()">
-    <div class="modal-card">
-      <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close Modal">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="modal-body" id="modalBody">
-        <!-- Dynamic Modal Content filled by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Back-To-Top Button with Radial Progress Ring -->
-  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to Top"
-    onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-    <svg class="back-to-top-svg" viewBox="0 0 48 48">
-      <circle class="back-to-top-circle" id="backToTopCircle" cx="24" cy="24" r="22"></circle>
-    </svg>
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <!-- Developer CLI Terminal Console Drawer Modal -->
-  <div class="cli-overlay" id="cliOverlay" onclick="if(event.target===this) closeCLITerminal()">
-    <div class="cli-modal">
-      <div class="cli-header">
-        <div class="cli-dots">
-          <span class="dot dot-red" onclick="closeCLITerminal()" title="Đóng"></span>
-          <span class="dot dot-yellow" title="Thu nhỏ"></span>
-          <span class="dot dot-green" title="Toàn màn hình"></span>
-        </div>
-        <div class="cli-title">
-          <i class="fas fa-terminal"></i> dangkhoa@portfolio:~ (bash v2.5)
-        </div>
-        <button class="cli-close-btn" onclick="closeCLITerminal()" aria-label="Close Terminal">
-          <i class="fas fa-times"></i>
+  <!-- ==================== PROJECT DETAILS DIALOG ==================== -->
+  <dialog class="dialog dialog-project" id="projectDialog" aria-labelledby="pd-title">
+    <div class="dialog-scroll">
+      <div class="dialog-head">
+        <div id="pd-head"></div>
+        <button type="button" class="icon-btn" data-close-dialog data-i18n-attr="aria-label:close"
+          aria-label="Đóng">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
-
-      <div class="cli-body" id="cliBody" onclick="document.getElementById('cliInput').focus()">
-        <div class="cli-welcome">
-          <pre class="cli-ascii-art">
-   ___                           _  ___               
-  / _ \  __ _ _ _  __ _ /\/\    | |/ / |__   ___  __ _
- / /_)/ / _` | ' \/ _` /    \   | ' /| '_ \ / _ \/ _` |
-/ ___/ | (_| | | | (_| / /\/\ \  | . \| | | | (_) | (_| |
-\/      \__,_|_| |\__, \/    \/  |_|\_\_| |_|\___/ \__,_|
-                 |___/                                   
-          </pre>
-          <p>Chào mừng đến với <strong>Developer CLI Terminal</strong> của Đặng Văn Khoa!</p>
-          <p class="cli-tip">💡 Gõ <span class="cli-cmd-highlight">help</span> để xem danh sách câu lệnh khả dụng.</p>
-        </div>
-
-        <div class="cli-output-log" id="cliOutputLog"></div>
-
-        <div class="cli-input-line">
-          <span class="cli-prompt-user">dangkhoa@portfolio:~$</span>
-          <input type="text" id="cliInput" class="cli-input" autocomplete="off" spellcheck="false"
-            placeholder="Nhập câu lệnh...">
-        </div>
-      </div>
+      <div class="dialog-body" id="pd-body"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- CV Selection Modal Overlay -->
-  <div class="cv-overlay" id="cvModalOverlay" onclick="if(event.target===this) closeCVModal()">
-    <div class="cv-modal">
-      <div class="cv-modal-header">
-        <div class="cv-modal-title-wrapper">
-          <i class="fas fa-file-pdf cv-modal-icon"></i>
-          <div>
-            <h3 class="cv-modal-title" data-i18n="cv_modal_title">Chọn Bản CV / Select Resume</h3>
-            <p class="cv-modal-subtitle" data-i18n="cv_modal_subtitle">Tùy chọn phiên bản ngôn ngữ bạn muốn xem hoặc tải
-              về</p>
-          </div>
+  <!-- ==================== CV DIALOG ==================== -->
+  <dialog class="dialog dialog-cv" id="cvDialog" aria-labelledby="cv-title" aria-describedby="cv-desc">
+    <div class="dialog-scroll">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title" id="cv-title">CV · Đặng Văn Khoa</h2>
+          <p class="dialog-sub" id="cv-desc" data-i18n="cv_desc">Chọn phiên bản để xem trực tuyến hoặc tải về (PDF).</p>
         </div>
-        <button class="cv-close-btn" onclick="closeCVModal()" aria-label="Close CV Modal">
-          <i class="fas fa-times"></i>
+        <button type="button" class="icon-btn" data-close-dialog data-i18n-attr="aria-label:close"
+          aria-label="Đóng">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
-
-      <div class="cv-modal-body">
-        <!-- Vietnamese CV Card -->
-        <div class="cv-card tilt-card">
-          <div class="cv-card-header">
-            <span class="cv-flag">🇻🇳</span>
-            <div class="cv-card-info">
-              <h4 data-i18n="cv_vi_title">CV Tiếng Việt</h4>
-              <span class="cv-lang-tag" data-i18n="cv_vi_sub">Bản Tiếng Việt</span>
-            </div>
+      <ul class="cv-options">
+        <li class="cv-option" data-cv-lang="vi">
+          <div class="cv-option-info">
+            <strong data-i18n="cv_vi">Tiếng Việt</strong>
+            <span>PDF · 741 KB</span>
           </div>
-          <p class="cv-card-desc" data-i18n="cv_vi_desc">Hồ sơ năng lực lập trình phần mềm chi tiết bằng Tiếng Việt
-            (PDF)</p>
-          <div class="cv-card-actions">
-            <a href="./CV_DANGVANKHOA_VI.pdf" target="_blank" class="btn-cv-action btn-cv-view">
-              <i class="fas fa-eye"></i> <span data-i18n="cv_view">Xem Online</span>
+          <div class="cv-option-actions">
+            <a class="btn btn-outline btn-sm" href="./CV_DANGVANKHOA_VI.pdf" target="_blank" rel="noopener">
+              <span data-i18n="cv_view">Xem</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
             </a>
-            <a href="./CV_DANGVANKHOA_VI.pdf" download="CV_DANGVANKHOA_VI.pdf" class="btn-cv-action btn-cv-download">
-              <i class="fas fa-download"></i> <span data-i18n="cv_download">Tải Về</span>
+            <a class="btn btn-primary btn-sm" href="./CV_DANGVANKHOA_VI.pdf" download="CV_DANGVANKHOA_VI.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="cv_download">Tải về</span>
             </a>
           </div>
-        </div>
-
-        <!-- English CV Card -->
-        <div class="cv-card tilt-card">
-          <div class="cv-card-header">
-            <span class="cv-flag">🇬🇧</span>
-            <div class="cv-card-info">
-              <h4 data-i18n="cv_en_title">English Resume</h4>
-              <span class="cv-lang-tag" data-i18n="cv_en_sub">Bản Tiếng Anh</span>
-            </div>
+        </li>
+        <li class="cv-option" data-cv-lang="en">
+          <div class="cv-option-info">
+            <strong data-i18n="cv_en">Tiếng Anh</strong>
+            <span>PDF · 737 KB</span>
           </div>
-          <p class="cv-card-desc" data-i18n="cv_en_desc">Full professional software developer resume in English (PDF)
-          </p>
-          <div class="cv-card-actions">
-            <a href="./CV_DANG_VAN_KHOA_EN.pdf" target="_blank" class="btn-cv-action btn-cv-view">
-              <i class="fas fa-eye"></i> <span data-i18n="cv_view">Xem Online</span>
+          <div class="cv-option-actions">
+            <a class="btn btn-outline btn-sm" href="./CV_DANG_VAN_KHOA_EN.pdf" target="_blank" rel="noopener">
+              <span data-i18n="cv_view">Xem</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
             </a>
-            <a href="./CV_DANG_VAN_KHOA_EN.pdf" download="CV_DANG_VAN_KHOA_EN.pdf"
-              class="btn-cv-action btn-cv-download">
-              <i class="fas fa-download"></i> <span data-i18n="cv_download">Tải Về</span>
+            <a class="btn btn-primary btn-sm" href="./CV_DANG_VAN_KHOA_EN.pdf" download="CV_DANG_VAN_KHOA_EN.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="cv_download">Tải về</span>
             </a>
           </div>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Command Palette Modal (Ctrl + K / Cmd + K) -->
-  <div class="cmd-overlay" id="cmdOverlay" onclick="if(event.target===this) closeCmdPalette()">
-    <div class="cmd-modal">
-      <div class="cmd-header">
-        <i class="fas fa-search cmd-search-icon"></i>
-        <input type="text" id="cmdInput" class="cmd-input" placeholder="Gõ để tìm phần, dự án hoặc lệnh..."
-          autocomplete="off">
-        <span class="cmd-esc-badge"><kbd>ESC</kbd></span>
-      </div>
-      <div class="cmd-body" id="cmdResults">
-        <!-- Dynamic search results populated by JS -->
-      </div>
-      <div class="cmd-footer">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> Di chuyển</span>
-        <span><kbd>↵</kbd> Chọn</span>
-        <span><kbd>ESC</kbd> Đóng</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom JavaScript -->
-  <script src="script_v2.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 
 </html>

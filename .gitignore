@@ -1,0 +1,3 @@
+.local/
+.playwright-cli/
+__pycache__/
